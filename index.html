@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ing. Jorge Luis Dueñas Ttito | Ingeniería Civil, Cátedra UNSAAC &amp; ConTech</title>
+  <meta name="description" content="Portafolio académico y tecnológico de Jorge Luis Dueñas Ttito — Ingeniero Civil (CIP 390758), Jefe de Prácticas UNSAAC, Revisor Scopus Q3 y Fundador de INKAIA S.A.C." />
+  <style>
+    :root {
+      --bg: #0a0e17;
+      --card: #111827;
+      --soft: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #10b981;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.12), transparent 35%),
+                  radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.08), transparent 30%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(10, 14, 23, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+    .brand { font-weight: 800; letter-spacing: 0.02em; font-size: 1.05rem; }
+    .nav-links { display: flex; gap: 22px; color: var(--muted); font-size: 0.92rem; }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
+    }
+    .btn-primary { background: var(--accent); color: #082f49; }
+    .btn-outline { border: 1px solid var(--border); background: var(--card); color: var(--text); }
+
+    .hero { padding: 78px 0 56px; }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc; font-size: 0.82rem; font-weight: 600; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.12; margin-bottom: 16px; }
+    .hero p { color: var(--muted); font-size: 1.08rem; max-width: 720px; margin-bottom: 26px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    section { padding: 56px 0; border-top: 1px solid var(--border); }
+    .section-title { font-size: 1.7rem; margin-bottom: 8px; }
+    .section-sub { color: var(--muted); margin-bottom: 28px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .tag { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-2); }
+    .card h3 { font-size: 1.15rem; }
+    .card p { color: var(--muted); font-size: 0.93rem; }
+    .meta { font-size: 0.85rem; color: #cbd5e1; margin-top: 4px; }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.86rem; }
+    @media (max-width: 680px) { .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">Jorge Dueñas · ConTech</a>
+      <nav class="nav-links">
+        <a href="#trayectoria">Trayectoria</a>
+        <a href="#proyectos">CivilLab &amp; I+D</a>
+        <a href="#publicaciones">Investigación</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a href="https://inkaia.tech" class="btn btn-outline" target="_blank" rel="noopener">INKAIA S.A.C.</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top:none;">
+      <div class="container">
+        <span class="badge">CIP N.° 390758 · ORCID 0009-0004-1420-1054 · Cusco, Perú</span>
+        <h1>Ing. Jorge Luis Dueñas Ttito</h1>
+        <p>
+          Ingeniero Civil titulado con Mención de Excelencia (UNSAAC), Jefe de Prácticas a Tiempo Completo en
+          Tecnología de Materiales y Concreto (IC151 / IC152), Revisor por Pares en <em>Soils and Rocks</em> (Scopus Q3)
+          y Fundador de <strong>INKAIA S.A.C.</strong>
+        </p>
+        <div class="actions">
+          <a href="#proyectos" class="btn btn-primary">Ver Proyectos &amp; Software</a>
+          <a href="https://orcid.org/0009-0004-1420-1054" class="btn btn-outline" target="_blank" rel="noopener">ORCID Oficial</a>
+          <a href="https://www.linkedin.com/in/contech-peru" class="btn btn-outline" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="trayectoria">
+      <div class="container">
+        <h2 class="section-title">Cátedra, Posgrado &amp; Arbitraje</h2>
+        <p class="section-sub">Convergencia de ingeniería geotécnica, control de costos de obra pública y automatización científica.</p>
+        <div class="grid">
+          <article class="card">
+            <span class="tag">Docencia Universitaria · UNSAAC</span>
+            <h3>Jefe de Prácticas (JPTC 40 h)</h3>
+            <p>Conducción de laboratorios de Tecnología de Materiales (IC151) y Tecnología del Concreto (IC152) bajo normas NTP, ASTM y ACI.</p>
+            <span class="meta">Res. CU-0537-2026 · 106 estudiantes</span>
+          </article>
+          <article class="card">
+            <span class="tag">Arbitraje &amp; Especialización</span>
+            <h3>Peer Reviewer Scopus Q3 &amp; Expositor CIP</h3>
+            <p>Revisor oficial en <em>Soils and Rocks</em> (SubmitCentral) y Expositor certificado por 130 h académicas en Diseño Estructural E.030, BIM, Python e IA (CIP-IEPI Cusco).</p>
+            <span class="meta">Certificado CIP-CDC-0037-2026-002</span>
+          </article>
+          <article class="card">
+            <span class="tag">Posgrado · Gestión Pública</span>
+            <h3>MBA UNSA &amp; Control de Obra</h3>
+            <p>Investigación en gobernanza de datos y éxito de proyectos de inversión pública (Caso Hospital Belempampa, CUI 2361679 — S/ 196M+).</p>
+            <span class="meta">Maestría en Ciencias: Administración (UNSA)</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos">
+      <div class="container">
+        <h2 class="section-title">Software, Laboratorios &amp; Physical AI</h2>
+        <p class="section-sub">Herramientas computacionales y líneas de I+D+i en desarrollo.</p>
+        <div class="grid">
+          <article class="card">
+            <span class="tag">Software Académico · UNSAAC</span>
+            <h3>CivilLab UNSAAC v1.0.0</h3>
+            <p>Suite en Python y cuadernos reproducibles para reducción analítica de 23 ensayos de materiales y concreto, curvas granulométricas NTP 400.037 / ASTM C33 y diseño ACI 211.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Geotecnia Numérica</span>
+            <h3>Calibrador Hardening Soil &amp; Taludes</h3>
+            <p>Modelación física 1:30 y numérica PLAXIS 2D/3D de muros escalonados (regla óptima S ≈ 1.5H) en suelos areno-limosos.</p>
+          </article>
+          <article class="card">
+            <span class="tag">CITEtextil Camélidos Cusco</span>
+            <h3>Physical AI &amp; Materiales Andinos</h3>
+            <p>Proyectos I+D+i en pretratamiento hidráulico modular VMA con AIoT y refuerzo de tierra (Norma E.080) / paneles termoacústicos con fibra de alpaca de descarte.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="publicaciones">
+      <div class="container">
+        <h2 class="section-title">Producción Científica</h2>
+        <p class="section-sub">Líneas activas orientadas a revistas indexadas Scopus Q1–Q3.</p>
+        <div class="grid">
+          <article class="card">
+            <span class="tag">Tesis de Titulación · Mención de Excelencia</span>
+            <h3>Muros Escalonados en Taludes (UNSAAC, 2025)</h3>
+            <p>Validación experimental y numérica del espaciamiento óptimo S ≈ 1.5H (+43.9% en Factor de Seguridad y +200% en capacidad portante).</p>
+          </article>
+          <article class="card">
+            <span class="tag">Manuscritos en Curso</span>
+            <h3>Pipeline Scopus (Q1 – Q3)</h3>
+            <p>Artículos derivados sobre calibración Hardening Soil (<em>Soils and Rocks</em>), regla S ≈ 1.5H y modelado físico a escala 1:30.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <h2 class="section-title">Contacto</h2>
+        <p class="section-sub">Cusco, Perú · jorgeluisduenast@gmail.com · +51 929 096 096</p>
+        <div class="actions">
+          <a href="mailto:jorgeluisduenast@gmail.com" class="btn btn-primary">Escribir Correo</a>
+          <a href="https://github.com/ContechPeru" class="btn btn-outline" target="_blank" rel="noopener">GitHub (@ContechPeru)</a>
+          <a href="https://inkaia.tech" class="btn btn-outline" target="_blank" rel="noopener">Web Corporativa INKAIA S.A.C.</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Jorge Luis Dueñas Ttito · jorgeduenas.me · Cusco, Perú
+    </div>
+  </footer>
+</body>
+</html>
