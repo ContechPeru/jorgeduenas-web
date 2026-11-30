@@ -1,0 +1,99 @@
+{
+  "version": "1.0.0",
+  "semestre": "2026-II",
+  "actualizado": "2026-11-30",
+  "tareas": [
+    {
+      "id": "TC-08-informe",
+      "curso": "Tecnología del Concreto",
+      "cursoCodigo": "IC152",
+      "titulo": "Informe de Laboratorio N.° 8: Prueba de Abrasión Los Ángeles",
+      "guiaCodigo": "G-TC-08",
+      "indicaciones": "Subir el informe completo en PDF incluyendo hoja de datos firmada, gradación ensayada, cálculo de pérdida porcentual redondeado al 1 % y contraste normativo con NTP 400.037:2025 y ASTM C33/C33M-24.",
+      "fechaLimite": "2026-12-07T23:59:00-05:00",
+      "fechaLimiteTexto": "07/12/2026 · 23:59",
+      "estado": "abierta",
+      "urlEntrega": "https://classroom.google.com/c/OTAxNjM5MjIzMDYx",
+      "etiquetaBoton": "Entregar en Classroom",
+      "enlacesPorGrupo": [
+        {
+          "grupo": "Grupo B",
+          "url": "https://classroom.google.com/c/OTAxNjM5MjIzMDYx"
+        },
+        {
+          "grupo": "Grupo C",
+          "url": "https://classroom.google.com/c/ODgzNzIzNzM3Njcy"
+        }
+      ]
+    },
+    {
+      "id": "TM-11-informe",
+      "curso": "Tecnología de Materiales",
+      "cursoCodigo": "IC151",
+      "titulo": "Informe de Laboratorio N.° 11: Determinación de Humedad en Madera",
+      "guiaCodigo": "G-TM-11",
+      "indicaciones": "Entregar informe en PDF con registro completo de pesadas (masa húmeda, controles intermedios y masa seca constante), cálculo de contenido de humedad en base seca (%) y dictamen frente al límite RNE E.010 (≤ 22 %).",
+      "fechaLimite": "2026-12-11T23:59:00-05:00",
+      "fechaLimiteTexto": "11/12/2026 · 23:59",
+      "estado": "próxima",
+      "urlEntrega": "https://classroom.google.com/c/OTAxNjQwNzIyNTgz",
+      "etiquetaBoton": "Ir al aula en Classroom",
+      "enlacesPorGrupo": [
+        {
+          "grupo": "Grupo A",
+          "url": "https://classroom.google.com/c/OTAxNjQwNzIyNTgz"
+        },
+        {
+          "grupo": "Grupo B",
+          "url": "https://classroom.google.com/c/ODgzNzIzNzEyMTcx"
+        }
+      ]
+    },
+    {
+      "id": "TC-trabajo-comparativa-agregados",
+      "curso": "Tecnología del Concreto",
+      "cursoCodigo": "IC152",
+      "titulo": "Trabajo Encargado: Comparativa Normativa de Agregados (NTP 400.037 vs. ASTM C33)",
+      "guiaCodigo": null,
+      "indicaciones": "Trabajo independiente sin guía asociada. Elaborar cuadro comparativo técnico de requisitos físicos, husos granulométricos, sustancias deletéreas y límites de aceptación para agregado fino y grueso.",
+      "fechaLimite": "2026-12-14T23:59:00-05:00",
+      "fechaLimiteTexto": "14/12/2026 · 23:59",
+      "estado": "abierta",
+      "urlEntrega": "https://classroom.google.com/c/OTAxNjM5MjIzMDYx",
+      "etiquetaBoton": "Entregar trabajo en Classroom",
+      "enlacesPorGrupo": [
+        {
+          "grupo": "Grupo B",
+          "url": "https://classroom.google.com/c/OTAxNjM5MjIzMDYx"
+        },
+        {
+          "grupo": "Grupo C",
+          "url": "https://classroom.google.com/c/ODgzNzIzNzM3Njcy"
+        }
+      ]
+    },
+    {
+      "id": "TM-trabajo-maderas-e010",
+      "curso": "Tecnología de Materiales",
+      "cursoCodigo": "IC151",
+      "titulo": "Trabajo Encargado: Ficha Técnica de Maderas Estructurales (RNE E.010)",
+      "guiaCodigo": null,
+      "indicaciones": "Trabajo independiente sobre agrupamiento estructural (Grupos A, B y C) de especies maderables comerciales en Cusco y relación entre densidad básica, contracción y resistencia mecánica.",
+      "fechaLimite": "2026-11-24T23:59:00-05:00",
+      "fechaLimiteTexto": "24/11/2026 · 23:59",
+      "estado": "cerrada",
+      "urlEntrega": "https://classroom.google.com/c/OTAxNjQwNzIyNTgz",
+      "etiquetaBoton": "Consultar en Classroom",
+      "enlacesPorGrupo": [
+        {
+          "grupo": "Grupo A",
+          "url": "https://classroom.google.com/c/OTAxNjQwNzIyNTgz"
+        },
+        {
+          "grupo": "Grupo B",
+          "url": "https://classroom.google.com/c/ODgzNzIzNzEyMTcx"
+        }
+      ]
+    }
+  ]
+}

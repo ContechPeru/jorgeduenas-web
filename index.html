@@ -35,9 +35,10 @@
       background: rgba(10, 14, 23, 0.85);
       border-bottom: 1px solid var(--border);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 66px; }
-    .brand { font-weight: 800; letter-spacing: 0.02em; font-size: 1.05rem; }
-    .nav-links { display: flex; gap: 22px; color: var(--muted); font-size: 0.92rem; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 66px; }
+    .brand { font-weight: 800; letter-spacing: 0.02em; font-size: 1.05rem; white-space: nowrap; }
+    .nav-links { display: flex; gap: 18px; color: var(--muted); font-size: 0.92rem; }
+    .nav-links a { white-space: nowrap; }
     .nav-links a:hover { color: var(--text); }
     .btn {
       display: inline-flex; align-items: center; gap: 8px;
@@ -80,6 +81,7 @@
       <a href="#" class="brand">Jorge Dueñas · ConTech</a>
       <nav class="nav-links">
         <a href="#trayectoria">Trayectoria</a>
+        <a href="/guias/">Guías de Laboratorio</a>
         <a href="#proyectos">CivilLab &amp; I+D</a>
         <a href="#publicaciones">Investigación</a>
         <a href="#contacto">Contacto</a>
@@ -116,6 +118,7 @@
             <h3>Jefe de Prácticas (JPTC 40 h)</h3>
             <p>Conducción de laboratorios de Tecnología de Materiales (IC151) y Tecnología del Concreto (IC152) bajo normas NTP, ASTM y ACI.</p>
             <span class="meta">Res. CU-0537-2026 · 106 estudiantes</span>
+            <a href="/guias/" class="btn btn-outline" style="margin-top:auto; align-self:flex-start;">Guías de Laboratorio →</a>
           </article>
           <article class="card">
             <span class="tag">Arbitraje &amp; Especialización</span>
@@ -142,6 +145,7 @@
             <span class="tag">Software Académico · UNSAAC</span>
             <h3>CivilLab UNSAAC v1.0.0</h3>
             <p>Suite en Python y cuadernos reproducibles para reducción analítica de 23 ensayos de materiales y concreto, curvas granulométricas NTP 400.037 / ASTM C33 y diseño ACI 211.</p>
+            <a href="/guias/" class="btn btn-outline" style="margin-top:auto; align-self:flex-start;">Ver Guías y Entregas (/guias/) →</a>
           </article>
           <article class="card">
             <span class="tag">Geotecnia Numérica</span>

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guías de Laboratorio y Tareas UNSAAC | Ing. Jorge Luis Dueñas Ttito</title>
+  <meta name="description" content="Catálogo oficial de guías de prácticas de laboratorio UNSAAC (IC151 Tecnología de Materiales e IC152 Tecnología del Concreto) y entregas de tareas 2026-II." />
+  <style>
+    :root {
+      --bg: #0a0e17;
+      --card: #111827;
+      --soft: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #10b981;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.12), transparent 35%),
+                  radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.08), transparent 30%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(10, 14, 23, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 66px; }
+    .brand { font-weight: 800; letter-spacing: 0.02em; font-size: 1.05rem; white-space: nowrap; }
+    .nav-links { display: flex; gap: 22px; color: var(--muted); font-size: 0.92rem; }
+    .nav-links a { white-space: nowrap; transition: color 0.15s ease; }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
+      border: 1px solid transparent; cursor: pointer; transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #082f49; }
+    .btn-outline { border: 1px solid var(--border); background: var(--card); color: var(--text); }
+    .btn-outline:hover { border-color: rgba(148, 163, 184, 0.42); }
+    .btn-task {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.48);
+      color: #6ee7b7;
+    }
+    .btn-task:hover { background: rgba(16, 185, 129, 0.24); }
+    .btn-sm { padding: 8px 13px; font-size: 0.84rem; border-radius: 9px; }
+
+    .hero { padding: 64px 0 46px; }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc; font-size: 0.82rem; font-weight: 600; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.14; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 1.04rem; max-width: 760px; margin-bottom: 24px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    section { padding: 52px 0; border-top: 1px solid var(--border); }
+    .section-title { font-size: 1.65rem; margin-bottom: 8px; }
+    .section-sub { color: var(--muted); margin-bottom: 24px; }
+
+    .controls-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; margin-bottom: 18px;
+    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      font-size: 0.86rem; font-weight: 600; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover { color: var(--text); border-color: rgba(148, 163, 184, 0.4); }
+    .filter-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #7dd3fc;
+    }
+    .search-wrap { position: relative; flex: 1 1 260px; max-width: 360px; }
+    .search-input {
+      width: 100%; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      font-size: 0.92rem; outline: none;
+    }
+    .search-input::placeholder { color: var(--muted); }
+    .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15); }
+
+    .results-info { color: var(--muted); font-size: 0.88rem; margin-bottom: 18px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .tag { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-2); }
+    .tag-sky { color: var(--accent); }
+    .card h3 { font-size: 1.18rem; line-height: 1.3; }
+    .card p { color: var(--muted); font-size: 0.93rem; }
+    .meta { font-size: 0.85rem; color: #cbd5e1; margin-top: 2px; }
+
+    .meta-list {
+      display: grid; gap: 6px; padding: 12px 14px; border-radius: 10px;
+      background: rgba(30, 41, 59, 0.55); border: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+    .meta-label { color: var(--muted); font-weight: 600; min-width: 112px; }
+    .meta-value { color: #e2e8f0; }
+
+    .card-actions {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-top: auto; padding-top: 6px;
+    }
+
+    .status-pill {
+      display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      border: 1px solid transparent;
+    }
+    .status-abierta {
+      background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7;
+    }
+    .status-proxima {
+      background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.45); color: #fcd34d;
+    }
+    .status-cerrada {
+      background: rgba(148, 163, 184, 0.14); border-color: rgba(148, 163, 184, 0.35); color: #cbd5e1;
+    }
+
+    .group-links {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      font-size: 0.82rem; color: var(--muted);
+    }
+    .group-link {
+      padding: 4px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: rgba(30, 41, 59, 0.5); color: #e2e8f0;
+      transition: border-color 0.15s ease;
+    }
+    .group-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    .alert-banner {
+      display: none; padding: 14px 18px; border-radius: 12px; margin-bottom: 20px;
+      background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca; font-size: 0.92rem;
+    }
+    .empty-state {
+      grid-column: 1 / -1; text-align: center; padding: 36px 24px;
+      background: var(--card); border: 1px dashed var(--border); border-radius: var(--radius);
+      color: var(--muted);
+    }
+    .empty-state p { margin-bottom: 14px; }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.86rem; }
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .hero { padding: 48px 0 36px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand">Jorge Dueñas · ConTech</a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="/">Inicio</a>
+        <a href="#catalogo">Catálogo de Guías</a>
+        <a href="#tareas">Tareas y Entregas</a>
+        <a href="/#trayectoria">Docencia UNSAAC</a>
+      </nav>
+      <a href="/" class="btn btn-outline">Portafolio</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top:none;">
+      <div class="container">
+        <span class="badge" id="semestre-badge">UNSAAC · Semestre 2026-II · IC151 &amp; IC152</span>
+        <h1>Guías de Laboratorio y Entregas</h1>
+        <p>
+          Repositorio oficial de guías de prácticas y protocolos de laboratorio para
+          <strong>Tecnología de Materiales (IC151)</strong> y <strong>Tecnología del Concreto (IC152)</strong>,
+          junto con el cronograma de tareas, trabajos encargados y enlaces de entrega en Google Classroom.
+        </p>
+        <div class="actions">
+          <a href="#catalogo" class="btn btn-primary">Explorar Catálogo</a>
+          <a href="#tareas" class="btn btn-outline">Ver Tareas y Entregas</a>
+          <a href="/" class="btn btn-outline">Volver al Portafolio</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogo">
+      <div class="container">
+        <h2 class="section-title">Catálogo de Guías Oficiales</h2>
+        <p class="section-sub">Descarga o visualiza las guías vigentes con su normativa NTP, ASTM, RNE y MTC aplicable.</p>
+
+        <div id="data-error" class="alert-banner" role="alert"></div>
+
+        <div class="controls-bar">
+          <div class="filter-group" id="curso-filters" role="group" aria-label="Filtrar guías por asignatura">
+            <button type="button" class="filter-btn active" data-curso="Todos" aria-pressed="true">Todos</button>
+            <button type="button" class="filter-btn" data-curso="Tecnología del Concreto" aria-pressed="false">Tecnología del Concreto</button>
+            <button type="button" class="filter-btn" data-curso="Tecnología de Materiales" aria-pressed="false">Tecnología de Materiales</button>
+          </div>
+          <div class="search-wrap">
+            <label for="search-guias" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Buscar guías</label>
+            <input id="search-guias" class="search-input" type="search" placeholder="Buscar por código, título, curso o norma..." autocomplete="off" />
+          </div>
+        </div>
+
+        <p class="results-info" id="catalog-count">Cargando catálogo de guías...</p>
+        <div class="grid" id="guias-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="tareas">
+      <div class="container">
+        <h2 class="section-title">Tareas y Entregas</h2>
+        <p class="section-sub">Entregables asociados a prácticas de laboratorio y trabajos encargados independientes del semestre.</p>
+
+        <div class="controls-bar">
+          <div class="filter-group" id="tarea-filters" role="group" aria-label="Filtrar tareas por estado">
+            <button type="button" class="filter-btn active" data-estado="todas" aria-pressed="true">Todas</button>
+            <button type="button" class="filter-btn" data-estado="abierta" aria-pressed="false">Abiertas</button>
+            <button type="button" class="filter-btn" data-estado="proxima" aria-pressed="false">Próximas</button>
+            <button type="button" class="filter-btn" data-estado="cerrada" aria-pressed="false">Cerradas</button>
+          </div>
+        </div>
+
+        <p class="results-info" id="tareas-count">Cargando tareas y entregas...</p>
+        <div class="grid" id="tareas-grid" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Jorge Luis Dueñas Ttito · Laboratorio de Materiales y Concreto UNSAAC · jorgeduenas.me
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var state = {
+        guias: [],
+        tareas: [],
+        cursoActivo: 'Todos',
+        busqueda: '',
+        estadoTareaActivo: 'todas'
+      };
+
+      var guiasGrid = document.getElementById('guias-grid');
+      var tareasGrid = document.getElementById('tareas-grid');
+      var catalogCount = document.getElementById('catalog-count');
+      var tareasCount = document.getElementById('tareas-count');
+      var searchInput = document.getElementById('search-guias');
+      var cursoFilters = document.getElementById('curso-filters');
+      var tareaFilters = document.getElementById('tarea-filters');
+      var errorBanner = document.getElementById('data-error');
+      var semestreBadge = document.getElementById('semestre-badge');
+
+      function normalizeText(value) {
+        return String(value || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .trim()
+          .toLowerCase();
+      }
+
+      function normalizeEstado(estado) {
+        return normalizeText(estado);
+      }
+
+      function formatBytes(bytes) {
+        if (typeof bytes !== 'number' || isNaN(bytes)) return '';
+        return bytes.toLocaleString('en-US') + ' B';
+      }
+
+      function getEstadoLabel(normEstado) {
+        if (normEstado === 'abierta') return 'Abierta';
+        if (normEstado === 'proxima') return 'Próxima';
+        if (normEstado === 'cerrada') return 'Cerrada';
+        return normEstado || 'Pendiente';
+      }
+
+      function getEstadoClass(normEstado) {
+        if (normEstado === 'abierta') return 'status-abierta';
+        if (normEstado === 'proxima') return 'status-proxima';
+        return 'status-cerrada';
+      }
+
+      function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = text;
+        return node;
+      }
+
+      function createMetaRow(label, value) {
+        var row = el('div', 'meta-row');
+        row.appendChild(el('span', 'meta-label', label));
+        row.appendChild(el('span', 'meta-value', value));
+        return row;
+      }
+
+      function copyToClipboard(url, buttonEl) {
+        var originalText = buttonEl.dataset.originalLabel || 'Copiar enlace directo';
+        buttonEl.dataset.originalLabel = originalText;
+
+        function markCopied() {
+          buttonEl.textContent = '¡Enlace copiado!';
+          window.setTimeout(function () {
+            buttonEl.textContent = originalText;
+          }, 2000);
+        }
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(url).then(markCopied).catch(function () {
+            fallbackCopy(url, markCopied);
+          });
+        } else {
+          fallbackCopy(url, markCopied);
+        }
+      }
+
+      function fallbackCopy(text, onSuccess) {
+        var textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          onSuccess();
+        } catch (err) {
+          // Ignore clipboard denial gracefully
+        }
+        document.body.removeChild(textarea);
+      }
+
+      function getActiveTasksForGuide(codigoGuia) {
+        return state.tareas.filter(function (t) {
+          return t.guiaCodigo === codigoGuia && normalizeEstado(t.estado) === 'abierta';
+        });
+      }
+
+      function renderGuias() {
+        var query = normalizeText(state.busqueda);
+        var filtradas = state.guias.filter(function (g) {
+          var matchCurso = state.cursoActivo === 'Todos' || g.curso === state.cursoActivo;
+          if (!matchCurso) return false;
+          if (!query) return true;
+          var haystack = normalizeText([
+            g.codigo,
+            g.titulo,
+            g.curso,
+            g.cursoCodigo,
+            g.normaPrincipal,
+            Array.isArray(g.normas) ? g.normas.join(' ') : '',
+            g.resumen,
+            g.fechaVersion
+          ].join(' '));
+          return haystack.indexOf(query) !== -1;
+        });
+
+        guiasGrid.innerHTML = '';
+        catalogCount.textContent = filtradas.length === 1
+          ? 'Mostrando 1 guía de ' + state.guias.length + ' disponibles'
+          : 'Mostrando ' + filtradas.length + ' guías de ' + state.guias.length + ' disponibles';
+
+        if (filtradas.length === 0) {
+          var empty = el('div', 'empty-state');
+          empty.appendChild(el('p', null, 'No se encontraron guías para los filtros o búsqueda ingresados.'));
+          var resetBtn = el('button', 'btn btn-outline btn-sm', 'Restablecer filtros');
+          resetBtn.type = 'button';
+          resetBtn.addEventListener('click', function () {
+            state.cursoActivo = 'Todos';
+            state.busqueda = '';
+            searchInput.value = '';
+            updateFilterButtons(cursoFilters, 'Todos', 'curso');
+            renderGuias();
+          });
+          empty.appendChild(resetBtn);
+          guiasGrid.appendChild(empty);
+          return;
+        }
+
+        filtradas.forEach(function (guia) {
+          var card = el('article', 'card');
+          card.id = 'guia-' + guia.codigo;
+          card.setAttribute('data-guia-codigo', guia.codigo);
+
+          var top = el('div', 'card-top');
+          top.appendChild(el('span', 'tag', guia.codigo + ' · ' + guia.cursoCodigo));
+          top.appendChild(el('span', 'tag tag-sky', 'Práctica N.° ' + guia.numero));
+          card.appendChild(top);
+
+          card.appendChild(el('h3', null, guia.titulo));
+          card.appendChild(el('p', null, guia.resumen));
+
+          var metaList = el('div', 'meta-list');
+          metaList.appendChild(createMetaRow('Curso:', guia.curso + ' (' + guia.cursoCodigo + ')'));
+          metaList.appendChild(createMetaRow('Norma técnica:', guia.normaPrincipal));
+          metaList.appendChild(createMetaRow('Fecha / versión:', guia.fechaVersion + ' · Semestre ' + guia.semestre));
+          var tamanoTexto = (guia.tamanoLegible || '') +
+            (guia.tamanoBytes ? ' (' + formatBytes(guia.tamanoBytes) + ')' : '') +
+            (guia.paginas ? ' · ' + guia.paginas + ' págs.' : '');
+          metaList.appendChild(createMetaRow('Tamaño PDF:', tamanoTexto.trim()));
+          card.appendChild(metaList);
+
+          var actions = el('div', 'card-actions');
+
+          var viewLink = el('a', 'btn btn-sm btn-primary', 'Ver PDF');
+          viewLink.href = guia.pdf;
+          viewLink.target = '_blank';
+          viewLink.rel = 'noopener';
+          actions.appendChild(viewLink);
+
+          var downloadLink = el('a', 'btn btn-sm btn-outline', 'Descargar PDF');
+          downloadLink.href = guia.pdf;
+          downloadLink.setAttribute('download', guia.pdf.split('/').pop() || (guia.codigo + '.pdf'));
+          actions.appendChild(downloadLink);
+
+          var copyBtn = el('button', 'btn btn-sm btn-outline', 'Copiar enlace directo');
+          copyBtn.type = 'button';
+          copyBtn.setAttribute('data-copy', guia.pdf);
+          copyBtn.addEventListener('click', function () {
+            var canonicalUrl = new URL(guia.pdf, window.location.href).href;
+            copyToClipboard(canonicalUrl, copyBtn);
+          });
+          actions.appendChild(copyBtn);
+
+          var activeTasks = getActiveTasksForGuide(guia.codigo);
+          activeTasks.forEach(function (task) {
+            var taskBtn = el('a', 'btn btn-sm btn-task', task.etiquetaBoton || 'Entregar tarea');
+            taskBtn.href = task.urlEntrega;
+            taskBtn.target = '_blank';
+            taskBtn.rel = 'noopener';
+            taskBtn.setAttribute('data-active-task', task.id);
+            taskBtn.title = task.titulo;
+            actions.appendChild(taskBtn);
+          });
+
+          card.appendChild(actions);
+          guiasGrid.appendChild(card);
+        });
+      }
+
+      function renderTareas() {
+        var filtradas = state.tareas.filter(function (t) {
+          if (state.estadoTareaActivo === 'todas') return true;
+          return normalizeEstado(t.estado) === state.estadoTareaActivo;
+        });
+
+        tareasGrid.innerHTML = '';
+        tareasCount.textContent = filtradas.length === 1
+          ? 'Mostrando 1 tarea de ' + state.tareas.length + ' registradas'
+          : 'Mostrando ' + filtradas.length + ' tareas de ' + state.tareas.length + ' registradas';
+
+        if (filtradas.length === 0) {
+          var empty = el('div', 'empty-state');
+          empty.appendChild(el('p', null, 'No hay tareas registradas con el estado seleccionado.'));
+          tareasGrid.appendChild(empty);
+          return;
+        }
+
+        filtradas.forEach(function (tarea) {
+          var normEstado = normalizeEstado(tarea.estado);
+          var card = el('article', 'card');
+          card.setAttribute('data-tarea-id', tarea.id);
+          card.setAttribute('data-tarea-estado', normEstado);
+
+          var top = el('div', 'card-top');
+          top.appendChild(el('span', 'tag', tarea.curso + (tarea.cursoCodigo ? ' · ' + tarea.cursoCodigo : '')));
+          top.appendChild(el('span', 'status-pill ' + getEstadoClass(normEstado), getEstadoLabel(normEstado)));
+          card.appendChild(top);
+
+          card.appendChild(el('h3', null, tarea.titulo));
+
+          var metaList = el('div', 'meta-list');
+          var guiaTexto = tarea.guiaCodigo
+            ? 'Guía asociada: ' + tarea.guiaCodigo
+            : 'Trabajo independiente (sin guía asociada)';
+          metaList.appendChild(createMetaRow('Vinculación:', guiaTexto));
+          metaList.appendChild(createMetaRow('Fecha límite:', tarea.fechaLimiteTexto || tarea.fechaLimite || 'Por definir'));
+          card.appendChild(metaList);
+
+          card.appendChild(el('p', null, tarea.indicaciones));
+
+          if (Array.isArray(tarea.enlacesPorGrupo) && tarea.enlacesPorGrupo.length > 0) {
+            var groupsWrap = el('div', 'group-links');
+            groupsWrap.appendChild(el('span', null, 'Por grupo:'));
+            tarea.enlacesPorGrupo.forEach(function (g) {
+              var gLink = el('a', 'group-link', g.grupo);
+              gLink.href = g.url;
+              gLink.target = '_blank';
+              gLink.rel = 'noopener';
+              groupsWrap.appendChild(gLink);
+            });
+            card.appendChild(groupsWrap);
+          }
+
+          var actions = el('div', 'card-actions');
+          if (tarea.urlEntrega) {
+            var btnClass = normEstado === 'abierta' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline';
+            var submitLink = el('a', btnClass, tarea.etiquetaBoton || 'Entregar en Classroom');
+            submitLink.href = tarea.urlEntrega;
+            submitLink.target = '_blank';
+            submitLink.rel = 'noopener';
+            actions.appendChild(submitLink);
+          }
+          if (tarea.guiaCodigo) {
+            var guideJump = el('a', 'btn btn-sm btn-outline', 'Ver guía ' + tarea.guiaCodigo);
+            guideJump.href = '#guia-' + tarea.guiaCodigo;
+            actions.appendChild(guideJump);
+          }
+          card.appendChild(actions);
+
+          tareasGrid.appendChild(card);
+        });
+      }
+
+      function updateFilterButtons(container, activeValue, attrName) {
+        var buttons = container.querySelectorAll('.filter-btn');
+        buttons.forEach(function (btn) {
+          var isMatch = btn.getAttribute('data-' + attrName) === activeValue;
+          btn.classList.toggle('active', isMatch);
+          btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        });
+      }
+
+      cursoFilters.addEventListener('click', function (e) {
+        var btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        state.cursoActivo = btn.getAttribute('data-curso') || 'Todos';
+        updateFilterButtons(cursoFilters, state.cursoActivo, 'curso');
+        renderGuias();
+      });
+
+      tareaFilters.addEventListener('click', function (e) {
+        var btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        state.estadoTareaActivo = btn.getAttribute('data-estado') || 'todas';
+        updateFilterButtons(tareaFilters, state.estadoTareaActivo, 'estado');
+        renderTareas();
+      });
+
+      searchInput.addEventListener('input', function () {
+        state.busqueda = searchInput.value;
+        renderGuias();
+      });
+
+      function showError(msg) {
+        errorBanner.textContent = msg;
+        errorBanner.style.display = 'block';
+        catalogCount.textContent = 'No se pudo cargar el catálogo.';
+        tareasCount.textContent = 'No se pudieron cargar las tareas.';
+      }
+
+      Promise.all([
+        fetch('./guias.json').then(function (r) {
+          if (!r.ok) throw new Error('Error HTTP ' + r.status + ' al cargar guias.json');
+          return r.json();
+        }),
+        fetch('./tareas.json').then(function (r) {
+          if (!r.ok) throw new Error('Error HTTP ' + r.status + ' al cargar tareas.json');
+          return r.json();
+        })
+      ]).then(function (results) {
+        var guiasData = results[0] || {};
+        var tareasData = results[1] || {};
+        state.guias = Array.isArray(guiasData.guias) ? guiasData.guias : [];
+        state.tareas = Array.isArray(tareasData.tareas) ? tareasData.tareas : [];
+        if (guiasData.semestre) {
+          semestreBadge.textContent = 'UNSAAC · Semestre ' + guiasData.semestre + ' · IC151 & IC152';
+        }
+        renderGuias();
+        renderTareas();
+      }).catch(function (err) {
+        showError('No fue posible cargar los datos del catálogo o tareas (' + err.message + ').');
+      });
+    })();
+  </script>
+</body>
+</html>
