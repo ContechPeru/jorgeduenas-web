@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "semestre": "2026-II",
   "actualizado": "2026-11-30",
   "cursos": [
@@ -14,6 +14,12 @@
       "codigo": "IC151",
       "nombre": "Tecnología de Materiales",
       "modulo": "M01"
+    },
+    {
+      "id": "construcciones-i",
+      "codigo": "IC161CCI",
+      "nombre": "Construcciones I",
+      "modulo": "CI-C"
     }
   ],
   "guias": [
@@ -653,6 +659,31 @@
       "tamanoLegible": "468.3 KB",
       "pdf": "pdf/G-TC-12_Rotura_de_briquetas_de_concreto.pdf",
       "resumen": "Ensayo de resistencia a la compresión axial f'c en probetas cilíndricas de concreto con almohadillas de neopreno o refrentado, identificación del tipo de falla y aceptación estructural.",
+      "estado": "publicada"
+    },
+    {
+      "codigo": "G-CI-SC",
+      "numero": "CI-C",
+      "curso": "Construcciones I",
+      "cursoCodigo": "IC161CCI",
+      "modulo": "CI-C",
+      "titulo": "Guía de Estructura para Informes de Salida de Campo (Visita Técnica a Obra)",
+      "normaPrincipal": "RNE E.030 · E.050 · E.060 · G.050 (D.S. 010-2009-VIVIENDA)",
+      "normas": [
+        "RNE E.030 (Diseño Sismorresistente)",
+        "RNE E.050 (Suelos y Cimentaciones)",
+        "RNE E.060 (Concreto Armado)",
+        "RNE G.050 (Seguridad durante la Construcción - D.S. 010-2009-VIVIENDA)"
+      ],
+      "fechaVersion": "30/11/2026",
+      "semestre": "2026-II",
+      "paginas": 3,
+      "duracion": "Salida de campo (visita técnica a obra)",
+      "tamanoBytes": 213427,
+      "tamanoLegible": "208.4 KB",
+      "pdf": "pdf/Guia_Estructura_Informe_Salida_de_Campo_CI-C.pdf",
+      "docx": "docx/Guia_Estructura_Informe_Salida_de_Campo_CI-C.docx",
+      "resumen": "Estructura obligatoria y criterios de evaluación (20 puntos) para informes de visitas técnicas a obra en Construcciones I (IC161CCI, sección CI-C): páginas preliminares, descripción técnica, matriz normativa RNE y seguridad en obra.",
       "estado": "publicada"
     }
   ]
