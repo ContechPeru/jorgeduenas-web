@@ -48,6 +48,7 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
       border: 1px solid transparent; cursor: pointer; transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+      max-width: 100%;
     }
     .btn:hover { transform: translateY(-1px); }
     .btn-primary { background: var(--accent); color: #082f49; }
@@ -92,7 +93,7 @@
       border-color: rgba(56, 189, 248, 0.55);
       color: #7dd3fc;
     }
-    .search-wrap { position: relative; flex: 1 1 260px; max-width: 360px; }
+    .search-wrap { position: relative; flex: 1 1 260px; max-width: 360px; min-width: 0; width: 100%; }
     .search-input {
       width: 100%; padding: 10px 14px; border-radius: 10px;
       border: 1px solid var(--border); background: var(--card); color: var(--text);
@@ -103,11 +104,12 @@
 
     .results-info { color: var(--muted); font-size: 0.88rem; margin-bottom: 18px; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr)); gap: 18px; }
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 24px;
       display: flex; flex-direction: column; gap: 12px;
+      min-width: 0;
     }
     .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .tag { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-2); }
@@ -123,7 +125,7 @@
     }
     .meta-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
     .meta-label { color: var(--muted); font-weight: 600; min-width: 112px; }
-    .meta-value { color: #e2e8f0; }
+    .meta-value { color: #e2e8f0; min-width: 0; overflow-wrap: anywhere; }
 
     .card-actions {
       display: flex; flex-wrap: wrap; gap: 8px;
@@ -169,10 +171,24 @@
     .empty-state p { margin-bottom: 14px; }
 
     footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.86rem; }
+    @media (max-width: 920px) {
+      .nav { height: auto; min-height: 66px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; gap: 10px 14px; }
+      .nav-links {
+        order: 3; flex-basis: 100%; flex-wrap: wrap;
+        gap: 8px 16px; padding-top: 8px; border-top: 1px solid var(--border);
+      }
+    }
     @media (max-width: 680px) {
       .nav-links { display: none; }
       .hero { padding: 48px 0 36px; }
       .grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 420px) {
+      .container { padding: 0 16px; }
+      .nav { gap: 8px; }
+      .brand { font-size: 0.9rem; }
+      .nav .btn { padding: 7px 11px; font-size: 0.8rem; white-space: nowrap; flex-shrink: 0; }
+      .card { padding: 18px; }
     }
   </style>
 </head>
@@ -317,6 +333,23 @@
         return node;
       }
 
+      function safeHref(rawUrl) {
+        if (typeof rawUrl !== 'string') return null;
+        var trimmed = rawUrl.trim();
+        if (!trimmed || /[\u0000-\u001F\u007F]/.test(trimmed)) return null;
+        if (/^(?:\/\/|\\\\|\/\\|\\\/)/.test(trimmed)) return null;
+        if (/^(?:pdf\/|\.\/|\/|#)/.test(trimmed)) return trimmed;
+        try {
+          var parsed = new URL(trimmed, window.location.href);
+          if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            return parsed.href;
+          }
+        } catch (e) {
+          return null;
+        }
+        return null;
+      }
+
       function createMetaRow(label, value) {
         var row = el('div', 'meta-row');
         row.appendChild(el('span', 'meta-label', label));
@@ -433,30 +466,35 @@
 
           var actions = el('div', 'card-actions');
 
-          var viewLink = el('a', 'btn btn-sm btn-primary', 'Ver PDF');
-          viewLink.href = guia.pdf;
-          viewLink.target = '_blank';
-          viewLink.rel = 'noopener';
-          actions.appendChild(viewLink);
+          var safePdfUrl = safeHref(guia.pdf);
+          if (safePdfUrl) {
+            var viewLink = el('a', 'btn btn-sm btn-primary', 'Ver PDF');
+            viewLink.href = safePdfUrl;
+            viewLink.target = '_blank';
+            viewLink.rel = 'noopener';
+            actions.appendChild(viewLink);
 
-          var downloadLink = el('a', 'btn btn-sm btn-outline', 'Descargar PDF');
-          downloadLink.href = guia.pdf;
-          downloadLink.setAttribute('download', guia.pdf.split('/').pop() || (guia.codigo + '.pdf'));
-          actions.appendChild(downloadLink);
+            var downloadLink = el('a', 'btn btn-sm btn-outline', 'Descargar PDF');
+            downloadLink.href = safePdfUrl;
+            downloadLink.setAttribute('download', safePdfUrl.split('/').pop() || (guia.codigo + '.pdf'));
+            actions.appendChild(downloadLink);
 
-          var copyBtn = el('button', 'btn btn-sm btn-outline', 'Copiar enlace directo');
-          copyBtn.type = 'button';
-          copyBtn.setAttribute('data-copy', guia.pdf);
-          copyBtn.addEventListener('click', function () {
-            var canonicalUrl = new URL(guia.pdf, window.location.href).href;
-            copyToClipboard(canonicalUrl, copyBtn);
-          });
-          actions.appendChild(copyBtn);
+            var copyBtn = el('button', 'btn btn-sm btn-outline', 'Copiar enlace directo');
+            copyBtn.type = 'button';
+            copyBtn.setAttribute('data-copy', safePdfUrl);
+            copyBtn.addEventListener('click', function () {
+              var canonicalUrl = new URL(safePdfUrl, window.location.href).href;
+              copyToClipboard(canonicalUrl, copyBtn);
+            });
+            actions.appendChild(copyBtn);
+          }
 
           var activeTasks = getActiveTasksForGuide(guia.codigo);
           activeTasks.forEach(function (task) {
+            var safeTaskUrl = safeHref(task.urlEntrega);
+            if (!safeTaskUrl) return;
             var taskBtn = el('a', 'btn btn-sm btn-task', task.etiquetaBoton || 'Entregar tarea');
-            taskBtn.href = task.urlEntrega;
+            taskBtn.href = safeTaskUrl;
             taskBtn.target = '_blank';
             taskBtn.rel = 'noopener';
             taskBtn.setAttribute('data-active-task', task.id);
@@ -511,31 +549,40 @@
           card.appendChild(el('p', null, tarea.indicaciones));
 
           if (Array.isArray(tarea.enlacesPorGrupo) && tarea.enlacesPorGrupo.length > 0) {
-            var groupsWrap = el('div', 'group-links');
-            groupsWrap.appendChild(el('span', null, 'Por grupo:'));
-            tarea.enlacesPorGrupo.forEach(function (g) {
-              var gLink = el('a', 'group-link', g.grupo);
-              gLink.href = g.url;
-              gLink.target = '_blank';
-              gLink.rel = 'noopener';
-              groupsWrap.appendChild(gLink);
+            var validGroups = tarea.enlacesPorGrupo.filter(function (g) {
+              return g && safeHref(g.url);
             });
-            card.appendChild(groupsWrap);
+            if (validGroups.length > 0) {
+              var groupsWrap = el('div', 'group-links');
+              groupsWrap.appendChild(el('span', null, 'Por grupo:'));
+              validGroups.forEach(function (g) {
+                var gLink = el('a', 'group-link', g.grupo);
+                gLink.href = safeHref(g.url);
+                gLink.target = '_blank';
+                gLink.rel = 'noopener';
+                groupsWrap.appendChild(gLink);
+              });
+              card.appendChild(groupsWrap);
+            }
           }
 
           var actions = el('div', 'card-actions');
-          if (tarea.urlEntrega) {
+          var safeSubmitUrl = safeHref(tarea.urlEntrega);
+          if (safeSubmitUrl) {
             var btnClass = normEstado === 'abierta' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline';
             var submitLink = el('a', btnClass, tarea.etiquetaBoton || 'Entregar en Classroom');
-            submitLink.href = tarea.urlEntrega;
+            submitLink.href = safeSubmitUrl;
             submitLink.target = '_blank';
             submitLink.rel = 'noopener';
             actions.appendChild(submitLink);
           }
           if (tarea.guiaCodigo) {
-            var guideJump = el('a', 'btn btn-sm btn-outline', 'Ver guía ' + tarea.guiaCodigo);
-            guideJump.href = '#guia-' + tarea.guiaCodigo;
-            actions.appendChild(guideJump);
+            var safeGuideJump = safeHref('#guia-' + tarea.guiaCodigo);
+            if (safeGuideJump) {
+              var guideJump = el('a', 'btn btn-sm btn-outline', 'Ver guía ' + tarea.guiaCodigo);
+              guideJump.href = safeGuideJump;
+              actions.appendChild(guideJump);
+            }
           }
           card.appendChild(actions);
 

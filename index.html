@@ -43,6 +43,7 @@
     .btn {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
+      max-width: 100%;
     }
     .btn-primary { background: var(--accent); color: #082f49; }
     .btn-outline { border: 1px solid var(--border); background: var(--card); color: var(--text); }
@@ -60,11 +61,12 @@
     section { padding: 56px 0; border-top: 1px solid var(--border); }
     .section-title { font-size: 1.7rem; margin-bottom: 8px; }
     .section-sub { color: var(--muted); margin-bottom: 28px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 18px; }
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 24px;
       display: flex; flex-direction: column; gap: 10px;
+      min-width: 0;
     }
     .tag { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-2); }
     .card h3 { font-size: 1.15rem; }
@@ -72,7 +74,22 @@
     .meta { font-size: 0.85rem; color: #cbd5e1; margin-top: 4px; }
 
     footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.86rem; }
-    @media (max-width: 680px) { .nav-links { display: none; } }
+    @media (max-width: 920px) {
+      .nav { height: auto; min-height: 66px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; gap: 10px 14px; }
+      .nav-links {
+        order: 3; flex-basis: 100%; flex-wrap: wrap;
+        gap: 8px 16px; padding-top: 8px; border-top: 1px solid var(--border);
+      }
+    }
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+    }
+    @media (max-width: 420px) {
+      .container { padding: 0 16px; }
+      .nav { gap: 8px; }
+      .brand { font-size: 0.9rem; }
+      .nav .btn { padding: 7px 11px; font-size: 0.8rem; white-space: nowrap; flex-shrink: 0; }
+    }
   </style>
 </head>
 <body>
