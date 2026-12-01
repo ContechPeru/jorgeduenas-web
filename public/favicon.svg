@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <rect width="128" height="128" rx="14" fill="#1B365D"/>
+  <rect x="7" y="7" width="114" height="114" rx="9" fill="none" stroke="#F8F7F4" stroke-opacity="0.28" stroke-width="2"/>
+  <text
+    x="64"
+    y="81"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="56"
+    font-weight="600"
+    letter-spacing="-2"
+    fill="#F8F7F4"
+  >JD</text>
+</svg>

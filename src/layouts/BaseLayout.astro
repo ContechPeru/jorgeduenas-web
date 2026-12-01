@@ -5,13 +5,67 @@ interface Props {
   title: string;
   description?: string;
   activeNav?: 'inicio' | 'guias' | 'tareas';
+  canonicalPath?: string;
 }
 
 const {
   title,
-  description = 'Portal académico, guías de laboratorio UNSAAC y portafolio de ingeniería civil de Jorge Luis Dueñas Ttito (CIP 390758).',
+  description = 'Ingeniero Civil UNSAAC (CIP 390758), Jefe de Prácticas en Materiales y Concreto, Revisor Scopus Q3, Fundador de INKAIA S.A.C. y guías de laboratorio.',
   activeNav = 'inicio',
+  canonicalPath = '/',
 } = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, 'https://jorgeduenas.me').href;
+const ogImageUrl = 'https://jorgeduenas.me/og-image.png';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': 'https://jorgeduenas.me/#website',
+      url: 'https://jorgeduenas.me/',
+      name: 'Jorge Dueñas Ttito',
+      alternateName: 'Ing. Jorge Luis Dueñas Ttito · UNSAAC',
+      inLanguage: 'es-PE',
+      publisher: { '@id': 'https://jorgeduenas.me/#person' },
+    },
+    {
+      '@type': 'Person',
+      '@id': 'https://jorgeduenas.me/#person',
+      name: 'Jorge Luis Dueñas Ttito',
+      alternateName: 'Ing. Jorge Luis Dueñas Ttito',
+      honorificPrefix: 'Ing.',
+      jobTitle: 'Ingeniero Civil · Jefe de Prácticas UNSAAC',
+      description:
+        'Ingeniero Civil titulado con Mención de Excelencia (UNSAAC, CIP 390758), Jefe de Prácticas en Tecnología de Materiales (IC151), Tecnología del Concreto (IC152) y Construcciones I (IC161CCI), Revisor por Pares en Soils and Rocks (Scopus Q3) y Fundador de INKAIA S.A.C.',
+      url: 'https://jorgeduenas.me/',
+      image: ogImageUrl,
+      email: 'mailto:jorgeluisduenast@gmail.com',
+      affiliation: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Universidad Nacional de San Antonio Abad del Cusco (UNSAAC)',
+      },
+      worksFor: [
+        {
+          '@type': 'CollegeOrUniversity',
+          name: 'Universidad Nacional de San Antonio Abad del Cusco',
+        },
+        {
+          '@type': 'Organization',
+          name: 'INKAIA S.A.C.',
+          url: 'https://inkaia.tech',
+        },
+      ],
+      sameAs: [
+        'https://orcid.org/0009-0004-1420-1054',
+        'https://www.linkedin.com/in/contech-peru',
+        'https://github.com/ContechPeru',
+        'https://inkaia.tech',
+      ],
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -21,6 +75,34 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content="Ing. Jorge Luis Dueñas Ttito" />
+    <meta name="theme-color" content="#1B365D" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Favicons -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content="Jorge Dueñas Ttito" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
