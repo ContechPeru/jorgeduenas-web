@@ -1,0 +1,71 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuiasPortal, { type GuiaItem, type TareaItem } from '../../components/GuiasPortal';
+
+const guiasPath = path.resolve(process.cwd(), 'public/guias/guias.json');
+const tareasPath = path.resolve(process.cwd(), 'public/guias/tareas.json');
+
+const guiasData = JSON.parse(fs.readFileSync(guiasPath, 'utf-8')) as {
+  semestre: string;
+  actualizado: string;
+  guias: GuiaItem[];
+};
+
+const tareasData = JSON.parse(fs.readFileSync(tareasPath, 'utf-8')) as {
+  tareas: TareaItem[];
+};
+---
+
+<BaseLayout
+  title="Guías de Laboratorio y Manuales | Ing. Jorge Luis Dueñas Ttito — UNSAAC"
+  description="Repositorio oficial de guías de práctica, tomos completos y entregas de Tecnología de Materiales (IC151), Tecnología del Concreto (IC152) y Construcciones I (IC161CCI)."
+  activeNav="guias"
+>
+  <section class="border-b border-rule bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="space-y-2 max-w-3xl">
+          <p class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted tabular-nums">
+            UNSAAC · Escuela Profesional de Ingeniería Civil · Semestre {guiasData.semestre}
+          </p>
+          <h1 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-normal text-ink">
+            Repositorio Técnico de Guías y Manuales
+          </h1>
+          <p class="text-sm sm:text-base text-ink-secondary leading-relaxed">
+            Documentación oficial vigente de prácticas de laboratorio, tomos completos y guías de campo bajo normativa
+            <span class="font-mono text-xs text-ink">NTP · ASTM · RNE · ACI · MTC</span>.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="#tareas"
+            class="px-3.5 py-2 text-xs font-mono uppercase tracking-wider border border-rule-strong bg-surface text-ink rounded-xs hover:border-accent transition-colors"
+          >
+            Ir a Tareas y Entregas
+          </a>
+          <a
+            href="https://inkaia.tech/civillab/"
+            target="_blank"
+            rel="noopener"
+            class="px-3.5 py-2 text-xs font-mono uppercase tracking-wider border border-rule bg-surface-subtle text-ink-secondary rounded-xs hover:text-ink transition-colors"
+          >
+            Abrir CivilLab
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <GuiasPortal
+      client:load
+      guias={guiasData.guias}
+      tareas={tareasData.tareas}
+      semestre={guiasData.semestre}
+      actualizado={guiasData.actualizado}
+    />
+  </div>
+</BaseLayout>

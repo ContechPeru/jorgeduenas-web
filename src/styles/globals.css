@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/*
+ * Sistema de Diseño Editorial Técnico / Swiss Grid — jorgeduenas.me
+ * Fuente única de verdad para tokens globales en Tailwind CSS v4.
+ * Referencia normativa: DESIGN.md
+ */
+@theme {
+  /* Superficies y papel técnico */
+  --color-paper: #F8F7F4;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F1EFEA;
+
+  /* Tintas y contraste tipográfico */
+  --color-ink: #141413;
+  --color-ink-secondary: #4A4A46;
+  --color-ink-muted: #73726C;
+
+  /* Líneas estructurales */
+  --color-rule: #DCD9D0;
+  --color-rule-strong: #B8B4A8;
+
+  /* Acento blueprint y estados semánticos */
+  --color-accent: #1B365D;
+  --color-accent-hover: #122643;
+  --color-accent-soft: #EBF0F7;
+  --color-alert: #B83A1B;
+  --color-alert-soft: #FDF0EC;
+  --color-ok: #1E5631;
+  --color-ok-soft: #EDF5F0;
+
+  /* Codificación sobria por asignatura */
+  --color-course-m01: #7C3A16;
+  --color-course-m01-bg: #FAF1EB;
+  --color-course-m01-border: #E6CFC1;
+
+  --color-course-m02: #1B365D;
+  --color-course-m02-bg: #EEF3F9;
+  --color-course-m02-border: #C7D6EA;
+
+  --color-course-ci: #234B38;
+  --color-course-ci-bg: #EDF5F0;
+  --color-course-ci-border: #C3DCCD;
+
+  /* Tipografía (prohibidas Inter, Roboto, Arial, Open Sans, Helvetica) */
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radios arquitectónicos Swiss (sin burbujas genéricas) */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* Contenedor y ritmo estructural */
+  --spacing-container: 80rem;
+  --spacing-drawer: 42rem;
+
+  /* Elevación sutil tipo lámina técnica */
+  --shadow-sheet: 0 1px 2px rgba(20, 20, 19, 0.05);
+  --shadow-drawer: -12px 0 32px rgba(20, 20, 19, 0.08);
+
+  /* Curvas de movimiento de precisión */
+  --ease-swiss: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-snap: 160ms;
+  --duration-panel: 260ms;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    line-height: 1.55;
+    margin: 0;
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  .font-editorial {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+  }
+
+  code,
+  kbd,
+  pre,
+  .font-code {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .swiss-rule {
+    border-color: var(--color-rule);
+  }
+
+  .swiss-table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  .swiss-table th {
+    background-color: var(--color-surface-subtle);
+    border-bottom: 1px solid var(--color-rule-strong);
+    color: var(--color-ink-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  .swiss-table td {
+    border-bottom: 1px solid var(--color-rule);
+    vertical-align: top;
+  }
+
+  .swiss-table tbody tr {
+    transition: background-color var(--duration-snap) var(--ease-swiss);
+  }
+
+  .swiss-table tbody tr:hover {
+    background-color: var(--color-surface-subtle);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
