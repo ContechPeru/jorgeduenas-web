@@ -261,12 +261,162 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </section>
 
-  <!-- 04. Contacto -->
+  <!-- 04. Certificaciones, Premios e Idiomas -->
+  <section id="certificaciones" class="border-b border-rule">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">04 / Acreditaciones Verificables</span>
+          <h2 class="font-editorial text-3xl text-ink mt-1">Certificaciones, Premios e Idiomas</h2>
+        </div>
+        <p class="text-sm text-ink-secondary max-w-md">
+          Formación acreditada en docencia con IA, ciencia de datos, gestión pública y reconocimientos académicos nacionales.
+        </p>
+      </div>
+
+      <!-- Tabla técnica de certificaciones -->
+      <div class="border border-rule bg-surface rounded-sm overflow-x-auto shadow-(--shadow-sheet)">
+        <table class="swiss-table text-sm">
+          <thead>
+            <tr>
+              <th class="px-4 py-2.5">Área</th>
+              <th class="px-4 py-2.5">Certificación / Programa</th>
+              <th class="px-4 py-2.5">Institución Emisora</th>
+              <th class="px-4 py-2.5 text-right whitespace-nowrap">Registro / Vigencia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span class="inline-block font-mono text-[11px] font-medium px-2 py-0.5 bg-course-m02-bg text-course-m02 border border-course-m02-border rounded-xs">
+                  Google · Docencia
+                </span>
+              </td>
+              <td class="px-4 py-3 font-medium text-ink">Google Certified Educator — Level 1</td>
+              <td class="px-4 py-3 text-ink-secondary">Google for Education</td>
+              <td class="px-4 py-3 text-right font-mono text-xs text-ink-muted whitespace-nowrap tabular-nums">ID 200700208 · 2026–2029</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span class="inline-block font-mono text-[11px] font-medium px-2 py-0.5 bg-course-m02-bg text-course-m02 border border-course-m02-border rounded-xs">
+                  Google · IA
+                </span>
+              </td>
+              <td class="px-4 py-3 font-medium text-ink">Gemini Certified Faculty</td>
+              <td class="px-4 py-3 text-ink-secondary">Google for Education</td>
+              <td class="px-4 py-3 text-right font-mono text-xs text-ink-muted whitespace-nowrap tabular-nums">2026–2029</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span class="inline-block font-mono text-[11px] font-medium px-2 py-0.5 bg-course-m02-bg text-course-m02 border border-course-m02-border rounded-xs">
+                  Google · IA
+                </span>
+              </td>
+              <td class="px-4 py-3 font-medium text-ink">Introduction to Gemini for Education</td>
+              <td class="px-4 py-3 text-ink-secondary">Google for Education</td>
+              <td class="px-4 py-3 text-right font-mono text-xs text-ink-muted whitespace-nowrap tabular-nums">2026</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span class="inline-block font-mono text-[11px] font-medium px-2 py-0.5 bg-surface-subtle text-ink-secondary border border-rule rounded-xs">
+                  IA &amp; Datos
+                </span>
+              </td>
+              <td class="px-4 py-3 font-medium text-ink">Fundamentos de Inteligencia Artificial + Badges IBM (IA, Datos, Ágil)</td>
+              <td class="px-4 py-3 text-ink-secondary">Guayerd · IBM</td>
+              <td class="px-4 py-3 text-right font-mono text-xs text-ink-muted whitespace-nowrap tabular-nums">257 h</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span class="inline-block font-mono text-[11px] font-medium px-2 py-0.5 bg-course-ci-bg text-course-ci border border-course-ci-border rounded-xs">
+                  Gestión Pública
+                </span>
+              </td>
+              <td class="px-4 py-3 font-medium text-ink">Contrataciones Públicas (Ley N.° 32069 — Selección No Competitiva)</td>
+              <td class="px-4 py-3 text-ink-secondary">OECE</td>
+              <td class="px-4 py-3 text-right font-mono text-xs text-ink-muted whitespace-nowrap tabular-nums">10 h · 2025–2027</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span class="inline-block font-mono text-[11px] font-medium px-2 py-0.5 bg-course-ci-bg text-course-ci border border-course-ci-border rounded-xs">
+                  Servicio Civil
+                </span>
+              </td>
+              <td class="px-4 py-3 font-medium text-ink">Vinculación Meritocrática y Gestión en el Estado</td>
+              <td class="px-4 py-3 text-ink-secondary">SERVIR</td>
+              <td class="px-4 py-3 text-right font-mono text-xs text-ink-muted whitespace-nowrap tabular-nums">16 h · 2025</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span class="inline-block font-mono text-[11px] font-medium px-2 py-0.5 bg-surface-subtle text-ink-secondary border border-rule rounded-xs">
+                  Investigación
+                </span>
+              </td>
+              <td class="px-4 py-3 font-medium text-ink">Metodología e Investigación Científica</td>
+              <td class="px-4 py-3 text-ink-secondary">UNJBG</td>
+              <td class="px-4 py-3 text-right font-mono text-xs text-ink-muted whitespace-nowrap tabular-nums">20 h · 2025</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span class="inline-block font-mono text-[11px] font-medium px-2 py-0.5 bg-course-m01-bg text-course-m01 border border-course-m01-border rounded-xs">
+                  Comunidad Tech
+                </span>
+              </td>
+              <td class="px-4 py-3 font-medium text-ink">Voluntariado Técnico — DevFest Cusco 2026</td>
+              <td class="px-4 py-3 text-ink-secondary">GDG Cusco</td>
+              <td class="px-4 py-3 text-right font-mono text-xs text-ink-muted whitespace-nowrap tabular-nums">10 h · 2026</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Reconocimientos Nacionales + Idiomas y TIC -->
+      <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-rule bg-surface">
+        <div class="p-6 border-r border-b border-rule space-y-3">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-ok">
+            Reconocimientos Nacionales de Ingeniería Civil
+          </span>
+          <ul class="space-y-2 text-sm">
+            <li class="flex items-baseline justify-between gap-3 border-b border-rule/60 pb-2">
+              <span class="font-semibold text-ink">1.er Puesto Nacional — CONEIC 2019</span>
+              <span class="font-mono text-xs text-ink-muted shrink-0">Puno · 2019</span>
+            </li>
+            <li class="flex items-baseline justify-between gap-3 border-b border-rule/60 pb-2">
+              <span class="font-medium text-ink-secondary">2.º Puesto — COREIC Huánuco 2018</span>
+              <span class="font-mono text-xs text-ink-muted shrink-0">Huánuco · 2018</span>
+            </li>
+            <li class="flex items-baseline justify-between gap-3">
+              <span class="font-medium text-ink-secondary">3.er Puesto — COREIC Piura 2019</span>
+              <span class="font-mono text-xs text-ink-muted shrink-0">Piura · 2019</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="p-6 border-r border-b border-rule space-y-3">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-accent">
+            Idiomas &amp; Competencias TIC
+          </span>
+          <ul class="space-y-2 text-sm">
+            <li class="flex items-baseline justify-between gap-3 border-b border-rule/60 pb-2">
+              <span class="font-semibold text-ink">Inglés Intermedio — Centro de Idiomas UNSAAC</span>
+              <span class="font-mono text-xs text-ink-muted shrink-0 tabular-nums">20 ciclos · N.° 0044745</span>
+            </li>
+            <li class="flex items-baseline justify-between gap-3">
+              <span class="font-medium text-ink-secondary">Cómputo e Informática — UNSAAC</span>
+              <span class="font-mono text-xs text-ink-muted shrink-0 tabular-nums">120 h · Fedatado</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Contacto -->
   <section id="contacto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
       <div class="border border-rule bg-surface p-6 sm:p-8 rounded-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div class="space-y-1.5">
-          <span class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">04 / Contacto Directo</span>
+          <span class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">05 / Contacto Directo</span>
           <h2 class="font-editorial text-2xl sm:text-3xl text-ink">Coordinación Académica y Consultoría</h2>
           <p class="font-mono text-xs sm:text-sm text-ink-secondary tabular-nums">
             Cusco, Perú · jorgeluisduenast@gmail.com · +51 929 096 096
