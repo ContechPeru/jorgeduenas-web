@@ -1,0 +1,9 @@
+drive.jorgeduenas.me {
+    encode gzip
+    reverse_proxy 127.0.0.1:8085
+
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+    }
+}
