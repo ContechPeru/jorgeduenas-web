@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DrivePortal from '../../components/DrivePortal';
+
+const defaultClientId = import.meta.env.PUBLIC_GOOGLE_CLIENT_ID ?? '';
+---
+
+<BaseLayout
+  title="Bóveda Privada · Jorge Dueñas Ttito"
+  description="Acceso privado para gestión documental, carga y descarga vinculada a Google Drive y servidor VPS."
+  activeNav="none"
+  canonicalPath="/drive/"
+  noIndex={true}
+>
+  <DrivePortal client:load defaultClientId={defaultClientId} />
+</BaseLayout>

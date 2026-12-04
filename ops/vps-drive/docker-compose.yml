@@ -1,0 +1,15 @@
+services:
+  filebrowser:
+    image: filebrowser/filebrowser:latest
+    container_name: jorgeduenas-drive
+    restart: unless-stopped
+    user: "1000:1000"
+    ports:
+      - "127.0.0.1:8085:80"
+    volumes:
+      - /opt/jorgeduenas-drive/data:/srv
+      - /opt/jorgeduenas-drive/config/filebrowser.db:/database/filebrowser.db
+      - /opt/jorgeduenas-drive/config/settings.json:/config/settings.json
+    environment:
+      - FB_BASEURL=/
+      - TZ=America/Lima
