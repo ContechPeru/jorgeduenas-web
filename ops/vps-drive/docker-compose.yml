@@ -1,15 +1,21 @@
 services:
   filebrowser:
-    image: filebrowser/filebrowser:latest
+    image: gtstef/filebrowser:latest
     container_name: jorgeduenas-drive
     restart: unless-stopped
     user: "1000:1000"
     ports:
       - "127.0.0.1:8085:80"
     volumes:
-      - /opt/jorgeduenas-drive/data:/srv
-      - /opt/jorgeduenas-drive/config/filebrowser.db:/database/filebrowser.db
-      - /opt/jorgeduenas-drive/config/settings.json:/config/settings.json
+      - /opt/stacks/jorgeduenas-drive/data:/srv
+      - /opt/stacks/jorgeduenas-drive/quantum:/home/filebrowser/data
     environment:
-      - FB_BASEURL=/
       - TZ=America/Lima
+      - FILEBROWSER_CONFIG=/home/filebrowser/data/config.yaml
+      - FILEBROWSER_DATABASE_PATH=/home/filebrowser/data/database.sqlite
+    networks:
+      - inkaia-n8n_default
+
+networks:
+  inkaia-n8n_default:
+    external: true

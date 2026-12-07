@@ -1,9 +1,41 @@
-drive.jorgeduenas.me {
-    encode gzip
-    reverse_proxy 127.0.0.1:8085
+(drive_proxy) {
+    @allowed_origin header_regexp origin Origin ^(https://jorgeduenas\.me|http://localhost:4321|http://127\.0\.0\.1:4321)$
 
-    header {
-        X-Content-Type-Options nosniff
-        Referrer-Policy strict-origin-when-cross-origin
+    @cors_preflight {
+        method OPTIONS
+        header_regexp origin Origin ^(https://jorgeduenas\.me|http://localhost:4321|http://127\.0\.0\.1:4321)$
     }
+
+    handle @cors_preflight {
+        header Access-Control-Allow-Origin "{http.request.header.Origin}"
+        header Access-Control-Allow-Methods "GET, POST, PUT, PATCH, DELETE, OPTIONS, HEAD"
+        header Access-Control-Allow-Headers "Authorization, Content-Type, X-Password, X-Secret, X-Requested-With, X-File-Chunk-Offset, X-File-Total-Size, X-File-Upload-Session"
+        header Access-Control-Max-Age "3600"
+        header Vary "Origin"
+        respond 204
+    }
+
+    handle {
+        header @allowed_origin Access-Control-Allow-Origin "{http.request.header.Origin}"
+        header @allowed_origin Access-Control-Allow-Methods "GET, POST, PUT, PATCH, DELETE, OPTIONS, HEAD"
+        header @allowed_origin Access-Control-Allow-Headers "Authorization, Content-Type, X-Password, X-Secret, X-Requested-With, X-File-Chunk-Offset, X-File-Total-Size, X-File-Upload-Session"
+        header @allowed_origin Access-Control-Expose-Headers "Content-Disposition, Content-Length, Content-Type"
+        header @allowed_origin +Vary "Origin"
+        header X-Content-Type-Options "nosniff"
+        header Referrer-Policy "strict-origin-when-cross-origin"
+
+        reverse_proxy jorgeduenas-drive:80 {
+            header_up X-Real-IP {remote_host}
+            header_up X-Forwarded-For {remote_host}
+            header_up X-Forwarded-Proto {scheme}
+        }
+    }
+}
+
+drive.jorgeduenas.me {
+    import drive_proxy
+}
+
+drive.34-45-106-192.sslip.io {
+    import drive_proxy
 }

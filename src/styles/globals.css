@@ -163,3 +163,165 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Prosa editorial para vistas previas Markdown y DOCX en /drive/ */
+.editorial-prose {
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.editorial-prose h1,
+.editorial-prose h2,
+.editorial-prose h3,
+.editorial-prose h4 {
+  font-family: var(--font-serif);
+  color: var(--color-ink);
+  letter-spacing: -0.02em;
+  margin-top: 1.25em;
+  margin-bottom: 0.5em;
+  line-height: 1.25;
+}
+
+.editorial-prose h1:first-child,
+.editorial-prose h2:first-child,
+.editorial-prose h3:first-child {
+  margin-top: 0;
+}
+
+.editorial-prose h1 {
+  font-size: 1.5rem;
+  border-bottom: 1px solid var(--color-rule);
+  padding-bottom: 0.35rem;
+}
+
+.editorial-prose h2 {
+  font-size: 1.2rem;
+  border-bottom: 1px solid var(--color-rule);
+  padding-bottom: 0.25rem;
+}
+
+.editorial-prose h3 {
+  font-size: 1.05rem;
+}
+
+.editorial-prose p {
+  margin: 0 0 0.75rem;
+}
+
+.editorial-prose ul,
+.editorial-prose ol {
+  margin: 0 0 0.85rem;
+  padding-left: 1.4rem;
+}
+
+.editorial-prose ul {
+  list-style-type: disc;
+}
+
+.editorial-prose ol {
+  list-style-type: decimal;
+}
+
+.editorial-prose li {
+  margin-bottom: 0.25rem;
+}
+
+.editorial-prose blockquote {
+  margin: 0.85rem 0;
+  padding: 0.4rem 0.9rem;
+  border-left: 2px solid var(--color-accent);
+  background-color: var(--color-surface-subtle);
+  color: var(--color-ink-secondary);
+}
+
+.editorial-prose pre {
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-xs);
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  margin: 0.75rem 0;
+}
+
+.editorial-prose code {
+  background-color: var(--color-surface-subtle);
+  padding: 0.1rem 0.3rem;
+  border-radius: var(--radius-xs);
+  font-size: 0.85em;
+}
+
+.editorial-prose pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.editorial-prose table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.85rem 0;
+  font-size: 0.85rem;
+}
+
+.editorial-prose th,
+.editorial-prose td {
+  border: 1px solid var(--color-rule);
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+}
+
+.editorial-prose th {
+  background-color: var(--color-surface-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.editorial-prose a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Impresión limpia de Hojas de Ejecución en /drive/ sin alterar otras rutas */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body:has([data-drive-workspace]) {
+    background: #ffffff !important;
+    color: #141413 !important;
+  }
+
+  body:has([data-drive-workspace]) > header,
+  body:has([data-drive-workspace]) > footer,
+  body:has([data-drive-workspace]) [data-print-hide="true"] {
+    display: none !important;
+  }
+
+  body:has([data-drive-workspace]) main,
+  body:has([data-drive-workspace]) [data-drive-workspace],
+  body:has([data-drive-workspace]) [data-print-sheet],
+  body:has([data-drive-workspace]) [data-print-sheet] * {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+
+  body:has([data-drive-workspace]) [data-drive-workspace],
+  body:has([data-drive-workspace]) [data-print-sheet] {
+    height: auto !important;
+    border-color: #dcd9d0 !important;
+    box-shadow: none !important;
+  }
+
+  body:has([data-drive-workspace]) [data-print-sheet] input,
+  body:has([data-drive-workspace]) [data-print-sheet] textarea,
+  body:has([data-drive-workspace]) [data-print-sheet] select {
+    border-color: transparent !important;
+    background: transparent !important;
+    padding-left: 0 !important;
+  }
+}

@@ -2,15 +2,15 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DrivePortal from '../../components/DrivePortal';
 
-const defaultClientId = import.meta.env.PUBLIC_GOOGLE_CLIENT_ID ?? '';
+const defaultApiUrl = import.meta.env.PUBLIC_DRIVE_API_URL ?? 'https://drive.jorgeduenas.me';
 ---
 
 <BaseLayout
-  title="Bóveda Privada · Jorge Dueñas Ttito"
-  description="Acceso privado para gestión documental, carga y descarga vinculada a Google Drive y servidor VPS."
+  title="Bóveda Documental y Notas · Jorge Dueñas Ttito"
+  description="Espacio privado de archivos, notas de ejecución y previsualización rápida conectado a FileBrowser Quantum."
   activeNav="none"
   canonicalPath="/drive/"
   noIndex={true}
 >
-  <DrivePortal client:load defaultClientId={defaultClientId} />
+  <DrivePortal client:load defaultApiUrl={defaultApiUrl} />
 </BaseLayout>
