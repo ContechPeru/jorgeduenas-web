@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Clases Virtuales E8A y E8B · Ing. Jorge Luis Dueñas Ttito"
+  description="Presentaciones interactivas Slidev de los cursos extracurriculares FIC-UNSAAC: E8A (Granulometría, ACI 211.1 y CivilLab) y E8B (Laboratorio Virtual 3D, ACI 214R y ASTM C39)."
+  activeNav="none"
+  canonicalPath="/clases/"
+>
+  <section class="border-b border-rule bg-paper">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
+      <div class="space-y-3">
+        <p class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">
+          FIC-UNSAAC · Cursos Extracurriculares 2026-II (16 h acad. c/u · S/ 0,00)
+        </p>
+        <h1 class="font-editorial text-3xl sm:text-4xl text-ink">
+          Presentaciones Interactivas (Slidev) — Jornadas E8A y E8B
+        </h1>
+        <p class="text-base text-ink-secondary max-w-3xl">
+          Material docente paso a paso con capturas reales, cuadernos Google Colab, integración con CivilLab UNSAAC y Laboratorio Virtual 3D.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="border border-rule bg-surface p-6 rounded-sm flex flex-col justify-between gap-5">
+          <div class="space-y-2.5">
+            <span class="inline-block font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 bg-surface-subtle border border-rule rounded-xs">
+              Martes 8 de diciembre · Exp. 26114700
+            </span>
+            <h2 class="text-xl font-semibold text-ink">
+              E8A: Curvas Granulométricas, Diseño ACI 211.1 (Colab), CivilLab e IA
+            </h2>
+            <p class="text-sm text-ink-secondary">
+              26 diapositivas · NTP 400.012 / 400.037, ASTM C33, ACI PRC-211.1-22, sensibilidad a/c, CivilLab Pyodide (TC-04 y DM-01) y Protocolo Forense 5 Fases.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="/clases/e8a/" class="inline-flex items-center px-4 py-2 text-sm font-medium bg-accent text-white rounded-sm hover:bg-accent-hover transition-colors">
+              Abrir Presentación E8A
+            </a>
+            <a href="/clases/e8a/#/presenter/1" class="inline-flex items-center px-4 py-2 text-sm font-medium border border-rule-strong bg-surface text-ink rounded-sm hover:bg-surface-subtle transition-colors">
+              Modo Presentador (Notas)
+            </a>
+          </div>
+        </article>
+
+        <article class="border border-rule bg-surface p-6 rounded-sm flex flex-col justify-between gap-5">
+          <div class="space-y-2.5">
+            <span class="inline-block font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 bg-surface-subtle border border-rule rounded-xs">
+              Miércoles 9 de diciembre · Exp. 26114705
+            </span>
+            <h2 class="text-xl font-semibold text-ink">
+              E8B: Simulación 3D, Control Estadístico ACI 214R / ASTM C39 e IA
+            </h2>
+            <p class="text-sm text-ink-secondary">
+              26 diapositivas · Laboratorio Virtual 3D (TC-04, TC-09 Vicat, TM-11, TC-10/11), control estadístico ACI 214R-11, RNE E.060 y testigos ASTM C42.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="/clases/e8b/" class="inline-flex items-center px-4 py-2 text-sm font-medium bg-accent text-white rounded-sm hover:bg-accent-hover transition-colors">
+              Abrir Presentación E8B
+            </a>
+            <a href="/clases/e8b/#/presenter/1" class="inline-flex items-center px-4 py-2 text-sm font-medium border border-rule-strong bg-surface text-ink rounded-sm hover:bg-surface-subtle transition-colors">
+              Modo Presentador (Notas)
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
