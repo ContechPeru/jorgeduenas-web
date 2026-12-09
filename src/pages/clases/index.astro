@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+const colab = 'https://colab.research.google.com/github/ContechPeru/jorgeduenas-web/blob/main/public/clases';
 ---
 
 <BaseLayout
@@ -43,6 +44,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
               Modo Presentador (Notas)
             </a>
           </div>
+          <ul class="text-sm space-y-1.5 border-t border-rule pt-4">
+            <li><span class="text-ink-muted">Cuaderno para rellenar:</span> <a href={`${colab}/e8a/colab/E8A_Plantilla_Vacia_Granulometria_Colab.ipynb`} class="text-accent hover:underline" target="_blank" rel="noopener">Abrir en Colab</a> · <a href="/clases/e8a/colab/E8A_Plantilla_Vacia_Granulometria_Colab.ipynb" class="text-accent hover:underline" download>Descargar</a></li>
+            <li><span class="text-ink-muted">Ejemplo resuelto:</span> <a href={`${colab}/e8a/colab/E8A_Taller_Granulometria_ACI211_Colab.ipynb`} class="text-accent hover:underline" target="_blank" rel="noopener">Abrir en Colab</a> · <a href="/clases/e8a/colab/E8A_Taller_Granulometria_ACI211_Colab.ipynb" class="text-accent hover:underline" download>Descargar</a></li>
+          </ul>
         </article>
 
         <article class="border border-rule bg-surface p-6 rounded-sm flex flex-col justify-between gap-5">
@@ -65,6 +70,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
               Modo Presentador (Notas)
             </a>
           </div>
+          <ul class="text-sm space-y-1.5 border-t border-rule pt-4">
+            <li><span class="text-ink-muted">Cuaderno para rellenar:</span> <a href={`${colab}/e8b/colab/E8B_Plantilla_Vacia_Vicat_C39_ACI214R_Colab.ipynb`} class="text-accent hover:underline" target="_blank" rel="noopener">Abrir en Colab</a> · <a href="/clases/e8b/colab/E8B_Plantilla_Vacia_Vicat_C39_ACI214R_Colab.ipynb" class="text-accent hover:underline" download>Descargar</a></li>
+            <li><span class="text-ink-muted">Ejemplo resuelto:</span> <a href={`${colab}/e8b/colab/E8B_Taller_LabVirtual_ACI214R_Colab.ipynb`} class="text-accent hover:underline" target="_blank" rel="noopener">Abrir en Colab</a> · <a href="/clases/e8b/colab/E8B_Taller_LabVirtual_ACI214R_Colab.ipynb" class="text-accent hover:underline" download>Descargar</a></li>
+          </ul>
         </article>
       </div>
     </div>
