@@ -4,14 +4,14 @@ import '../styles/globals.css';
 interface Props {
   title: string;
   description?: string;
-  activeNav?: 'inicio' | 'guias' | 'tareas' | 'none';
+  activeNav?: 'inicio' | 'provisional' | 'guias' | 'tareas' | 'none';
   canonicalPath?: string;
   noIndex?: boolean;
 }
 
 const {
   title,
-  description = 'Herramientas académicas y aplicaciones de laboratorio de ingeniería civil.',
+  description = 'Ing. Jorge Luis Dueñas Ttito · Ingeniero Civil en Cusco, Perú. Herramientas digitales y aplicaciones de laboratorio.',
   activeNav = 'inicio',
   canonicalPath = '/',
   noIndex = true,
@@ -27,6 +27,7 @@ const canonicalUrl = new URL(canonicalPath, 'https://jorgeduenas.me').href;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content="Ing. Jorge Luis Dueñas Ttito" />
     {noIndex && <meta name="robots" content="noindex, nofollow, noarchive" />}
     <meta name="theme-color" content="#1B365D" />
     <link rel="canonical" href={canonicalUrl} />
@@ -38,10 +39,10 @@ const canonicalUrl = new URL(canonicalPath, 'https://jorgeduenas.me').href;
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
-    <!-- Open Graph / Twitter (neutralizado temporalmente) -->
+    <!-- Open Graph básico (sin tarjeta de méritos docentes) -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_PE" />
-    <meta property="og:site_name" content="Portal Académico" />
+    <meta property="og:site_name" content="Jorge Dueñas Ttito" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
@@ -55,13 +56,13 @@ const canonicalUrl = new URL(canonicalPath, 'https://jorgeduenas.me').href;
   </head>
   <body class="bg-paper text-ink antialiased flex flex-col min-h-dvh">
     <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-rule">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <a href="/" class="flex items-center gap-3 min-w-0 group">
           <span class="font-mono text-xs font-semibold uppercase tracking-wider px-2 py-1 border border-rule-strong bg-surface text-accent rounded-xs shrink-0">
-            LAB
+            CIP 390758
           </span>
           <span class="font-editorial text-lg font-medium tracking-tight text-ink truncate group-hover:text-accent transition-colors">
-            Portal de Herramientas
+            Jorge Dueñas Ttito
           </span>
         </a>
 
@@ -90,21 +91,10 @@ const canonicalUrl = new URL(canonicalPath, 'https://jorgeduenas.me').href;
             Lab 3D
           </a>
           <a
-            href="/clases/"
+            href="/#contacto"
             class="py-1 border-b-2 border-transparent text-ink-secondary hover:text-ink transition-colors whitespace-nowrap"
           >
-            Clases
-          </a>
-          <a
-            href="/guias/"
-            class:list={[
-              'py-1 border-b-2 transition-colors whitespace-nowrap',
-              activeNav === 'guias'
-                ? 'border-accent text-ink'
-                : 'border-transparent text-ink-secondary hover:text-ink',
-            ]}
-          >
-            Guías
+            Contacto
           </a>
         </nav>
 
@@ -132,8 +122,7 @@ const canonicalUrl = new URL(canonicalPath, 'https://jorgeduenas.me').href;
           <a href="/" class="py-1.5 text-ink-secondary hover:text-ink border-b border-rule/60">Inicio</a>
           <a href="/civillab/" class="py-1.5 text-ink font-semibold border-b border-rule/60">CivilLab</a>
           <a href="/laboratorio-unsaac/" class="py-1.5 text-ink-secondary hover:text-ink border-b border-rule/60">Laboratorio Virtual 3D</a>
-          <a href="/clases/" class="py-1.5 text-ink-secondary hover:text-ink border-b border-rule/60">Clases Virtuales</a>
-          <a href="/guias/" class="py-1.5 text-ink-secondary hover:text-ink">Guías de Laboratorio</a>
+          <a href="/#contacto" class="py-1.5 text-ink-secondary hover:text-ink">Contacto</a>
         </nav>
       </div>
     </header>
@@ -142,21 +131,21 @@ const canonicalUrl = new URL(canonicalPath, 'https://jorgeduenas.me').href;
       <slot />
     </main>
 
-    <footer class="border-t border-rule bg-surface-subtle mt-16">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink-muted">
+    <footer class="border-t border-rule bg-surface-subtle mt-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink-muted">
         <div class="space-y-1">
           <p class="font-medium text-ink-secondary">
-            Portal de Herramientas Académicas
+            Ing. Jorge Luis Dueñas Ttito · Ingeniería Civil
           </p>
-          <p class="font-mono">
-            Página principal en actualización temporal · Aplicaciones operativas
+          <p class="font-mono tabular-nums">
+            jorgeduenas.me · CIP N.° 390758 · Cusco, Perú
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-4 font-mono">
           <a href="/civillab/" class="hover:text-accent transition-colors">CivilLab</a>
           <a href="/laboratorio-unsaac/" class="hover:text-accent transition-colors">Lab 3D</a>
-          <a href="/clases/" class="hover:text-accent transition-colors">Clases</a>
-          <a href="/guias/" class="hover:text-accent transition-colors">Guías</a>
+          <a href="https://github.com/ContechPeru" target="_blank" rel="noopener" class="hover:text-accent transition-colors">GitHub</a>
+          <a href="mailto:jorgeluisduenast@gmail.com" class="hover:text-accent transition-colors">Correo</a>
         </div>
       </div>
     </footer>

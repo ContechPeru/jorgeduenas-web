@@ -1,94 +1,133 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-
-const apps = [
-  {
-    tag: 'Aplicación Web · Pyodide',
-    title: 'CivilLab Web',
-    description:
-      'Entorno interactivo en el navegador para cálculo y análisis de ensayos de laboratorio de materiales y concreto.',
-    href: '/civillab/',
-    cta: 'Abrir CivilLab',
-    primary: true,
-  },
-  {
-    tag: 'Simulador 3D',
-    title: 'Laboratorio Virtual 3D',
-    description:
-      'Visualización y práctica interactiva en tres dimensiones de equipos y procedimientos de ensayo.',
-    href: '/laboratorio-unsaac/',
-    cta: 'Abrir Lab 3D',
-    primary: false,
-  },
-  {
-    tag: 'Presentaciones · Colab',
-    title: 'Clases Interactivas (E8A / E8B)',
-    description:
-      'Diapositivas interactivas y cuadernos ejecutables de apoyo para sesiones prácticas.',
-    href: '/clases/',
-    cta: 'Ir a Clases',
-    primary: false,
-  },
-  {
-    tag: 'Repositorio Técnico',
-    title: 'Guías de Laboratorio',
-    description:
-      'Fichas individuales de prácticas de laboratorio y enlaces de entrega vigentes.',
-    href: '/guias/',
-    cta: 'Ver Guías',
-    primary: false,
-  },
-];
 ---
 
 <BaseLayout
-  title="Portal de Herramientas Académicas"
-  description="Acceso temporal a aplicaciones y herramientas académicas operativas."
+  title="Ing. Jorge Luis Dueñas Ttito · Ingeniería Civil"
+  description="Ingeniero Civil en Cusco, Perú (CIP 390758). Herramientas computacionales para ingeniería y contacto profesional."
   activeNav="inicio"
   canonicalPath="/"
   noIndex={true}
 >
+  <!-- Portada sobria y temporal (sin méritos docentes ni documentos académicos) -->
   <section class="border-b border-rule bg-paper">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-6">
-      <p class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">
-        Aviso temporal · Página en actualización
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 space-y-6">
+      <p class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted tabular-nums">
+        CIP N.° 390758 · Cusco, Perú
       </p>
-      <h1 class="font-editorial text-4xl sm:text-5xl font-normal text-ink leading-[1.08]">
-        Portal de Herramientas Académicas
+      <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-ink leading-[1.08]">
+        Ing. Jorge Luis Dueñas Ttito
       </h1>
       <p class="text-base sm:text-lg text-ink-secondary max-w-2xl leading-relaxed">
-        La información pública principal y algunos documentos se encuentran temporalmente ocultos por mantenimiento.
-        Las aplicaciones y recursos interactivos continúan operativos en los siguientes enlaces.
+        Ingeniero Civil enfocado en gestión de obras, geotecnia aplicada y desarrollo de herramientas computacionales
+        para el análisis técnico.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a
+          href="/civillab/"
+          class="inline-flex items-center px-5 py-2.5 text-sm font-medium bg-accent text-white rounded-sm hover:bg-accent-hover transition-colors"
+        >
+          CivilLab Web
+        </a>
+        <a
+          href="/laboratorio-unsaac/"
+          class="inline-flex items-center px-4 py-2.5 text-sm font-medium border border-rule-strong bg-surface text-ink rounded-sm hover:bg-surface-subtle transition-colors"
+        >
+          Laboratorio Virtual 3D
+        </a>
+        <a
+          href="https://www.linkedin.com/in/contech-peru"
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center px-4 py-2.5 text-sm font-medium border border-rule bg-transparent text-ink-secondary rounded-sm hover:border-rule-strong hover:text-ink transition-colors"
+        >
+          LinkedIn
+        </a>
+      </div>
+
+      <p class="font-mono text-[11px] text-ink-muted pt-4">
+        Portafolio detallado en actualización temporal. Las aplicaciones web continúan operativas.
       </p>
     </div>
   </section>
 
-  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      {apps.map((app) => (
+  <!-- Aplicaciones operativas -->
+  <section class="border-b border-rule">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">Herramientas Operativas</span>
+        <h2 class="font-editorial text-3xl text-ink mt-1">Aplicaciones Web</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <article class="border border-rule bg-surface p-6 rounded-sm flex flex-col justify-between gap-5 shadow-(--shadow-sheet)">
           <div class="space-y-2.5">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-              {app.tag}
-            </span>
-            <h2 class="text-xl font-semibold text-ink">{app.title}</h2>
-            <p class="text-sm text-ink-secondary leading-relaxed">{app.description}</p>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-accent">Python · Navegador</span>
+            <h3 class="text-xl font-semibold text-ink">CivilLab Web</h3>
+            <p class="text-sm text-ink-secondary leading-relaxed">
+              Entorno interactivo en el navegador para cálculo y análisis numérico de ensayos de ingeniería civil.
+            </p>
           </div>
           <div class="pt-3 border-t border-rule">
             <a
-              href={app.href}
-              class:list={[
-                'inline-flex items-center px-4 py-2 text-xs font-mono font-medium uppercase tracking-wider rounded-xs transition-colors',
-                app.primary
-                  ? 'bg-accent text-white hover:bg-accent-hover'
-                  : 'border border-rule-strong bg-surface-subtle text-ink hover:border-accent',
-              ]}
+              href="/civillab/"
+              class="inline-flex items-center font-mono text-xs font-medium px-3.5 py-1.5 bg-accent text-white rounded-xs hover:bg-accent-hover transition-colors"
             >
-              {app.cta}
+              Abrir CivilLab
             </a>
           </div>
         </article>
-      ))}
+
+        <article class="border border-rule bg-surface p-6 rounded-sm flex flex-col justify-between gap-5 shadow-(--shadow-sheet)">
+          <div class="space-y-2.5">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Simulación Interactiva</span>
+            <h3 class="text-xl font-semibold text-ink">Laboratorio Virtual 3D</h3>
+            <p class="text-sm text-ink-secondary leading-relaxed">
+              Visualización tridimensional interactiva de equipos y procedimientos técnicos.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-rule">
+            <a
+              href="/laboratorio-unsaac/"
+              class="inline-flex items-center font-mono text-xs font-medium px-3.5 py-1.5 border border-rule-strong bg-surface-subtle text-ink rounded-xs hover:border-accent transition-colors"
+            >
+              Abrir Lab 3D
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="border border-rule bg-surface p-6 sm:p-8 rounded-sm flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div class="space-y-1.5">
+          <span class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">Contacto</span>
+          <h2 class="font-editorial text-2xl text-ink">Coordinación y Consultas</h2>
+          <p class="font-mono text-xs sm:text-sm text-ink-secondary tabular-nums">
+            Cusco, Perú · jorgeluisduenast@gmail.com
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href="mailto:jorgeluisduenast@gmail.com"
+            class="inline-flex items-center px-4 py-2 text-sm font-medium bg-accent text-white rounded-sm hover:bg-accent-hover transition-colors"
+          >
+            Escribir Correo
+          </a>
+          <a
+            href="https://github.com/ContechPeru"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center px-4 py-2 text-sm font-medium border border-rule-strong bg-surface-subtle text-ink rounded-sm hover:border-accent transition-colors"
+          >
+            GitHub
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>

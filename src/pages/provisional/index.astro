@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Ing. Jorge Luis Dueñas Ttito · Perfil Provisional"
+  description="Perfil profesional resumido de Jorge Luis Dueñas Ttito, Ingeniero Civil en Cusco, Perú."
+  activeNav="provisional"
+  canonicalPath="/provisional/"
+  noIndex={true}
+>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 space-y-16">
+    <!-- Presentación minimalista -->
+    <header class="space-y-5">
+      <p class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted tabular-nums">
+        Ingeniería Civil · CIP N.° 390758 · Cusco, Perú
+      </p>
+      <h1 class="font-editorial text-4xl sm:text-5xl font-normal text-ink leading-[1.08]">
+        Ing. Jorge Luis Dueñas Ttito
+      </h1>
+      <p class="text-base sm:text-lg text-ink-secondary leading-relaxed">
+        Ingeniero Civil orientado a la gestión técnica de proyectos de infraestructura, ingeniería geotécnica aplicada
+        y desarrollo de herramientas digitales para cálculo y control de calidad.
+      </p>
+    </header>
+
+    <!-- Áreas de trabajo (sobrio, sin puntajes docentes ni detalles curriculares) -->
+    <section class="border-t border-rule pt-10 space-y-6">
+      <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
+        Áreas de Enfoque
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 text-sm text-ink-secondary leading-relaxed">
+        <div class="space-y-1.5">
+          <h3 class="text-base font-medium text-ink">Ingeniería y Obra</h3>
+          <p>
+            Análisis técnico, seguimiento de presupuestos, metrados y control de calidad en proyectos de construcción.
+          </p>
+        </div>
+        <div class="space-y-1.5">
+          <h3 class="text-base font-medium text-ink">Software y Automatización</h3>
+          <p>
+            Desarrollo de aplicaciones web en Python y herramientas interactivas para procesamiento de datos de ingeniería.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Herramientas activas -->
+    <section class="border-t border-rule pt-10 space-y-6">
+      <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
+        Aplicaciones Activas
+      </h2>
+      <ul class="divide-y divide-rule border-y border-rule text-sm">
+        <li class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <p class="font-medium text-ink">CivilLab Web</p>
+            <p class="text-ink-muted">Cálculo y análisis interactivo en el navegador.</p>
+          </div>
+          <a href="/civillab/" class="font-mono text-xs text-accent hover:underline shrink-0">
+            Abrir →
+          </a>
+        </li>
+        <li class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <p class="font-medium text-ink">Laboratorio Virtual 3D</p>
+            <p class="text-ink-muted">Visualización interactiva en tres dimensiones.</p>
+          </div>
+          <a href="/laboratorio-unsaac/" class="font-mono text-xs text-accent hover:underline shrink-0">
+            Abrir →
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Contacto directo -->
+    <section class="border-t border-rule pt-10 space-y-4">
+      <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
+        Contacto
+      </h2>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+        <a href="mailto:jorgeluisduenast@gmail.com" class="text-ink hover:text-accent transition-colors font-medium">
+          jorgeluisduenast@gmail.com
+        </a>
+        <a
+          href="https://www.linkedin.com/in/contech-peru"
+          target="_blank"
+          rel="noopener"
+          class="text-ink-secondary hover:text-accent transition-colors"
+        >
+          LinkedIn
+        </a>
+        <a
+          href="https://github.com/ContechPeru"
+          target="_blank"
+          rel="noopener"
+          class="text-ink-secondary hover:text-accent transition-colors"
+        >
+          GitHub
+        </a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
