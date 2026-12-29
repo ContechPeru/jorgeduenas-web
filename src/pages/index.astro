@@ -4,109 +4,345 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Ing. Jorge Luis Dueñas Ttito · Ingeniería Civil"
-  description="Ingeniero Civil en Cusco, Perú (CIP 390758). Herramientas computacionales para ingeniería y contacto profesional."
+  description="Ingeniero Civil en Cusco, Perú (CIP 390758). Control técnico de obras, geotecnia aplicada y desarrollo de herramientas computacionales."
   activeNav="inicio"
   canonicalPath="/"
   noIndex={true}
 >
-  <!-- Portada sobria y temporal (sin méritos docentes ni documentos académicos) -->
+  <!-- Hero Editorial -->
   <section class="border-b border-rule bg-paper">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 space-y-6">
-      <p class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted tabular-nums">
-        CIP N.° 390758 · Cusco, Perú
-      </p>
-      <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-ink leading-[1.08]">
-        Ing. Jorge Luis Dueñas Ttito
-      </h1>
-      <p class="text-base sm:text-lg text-ink-secondary max-w-2xl leading-relaxed">
-        Ingeniero Civil enfocado en gestión de obras, geotecnia aplicada y desarrollo de herramientas computacionales
-        para el análisis técnico.
-      </p>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+        <div class="lg:col-span-8 space-y-5">
+          <p class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted tabular-nums">
+            CIP N.° 390758 · Ingeniería Civil · Cusco, Perú
+          </p>
+          <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-ink leading-[1.06]">
+            Ing. Jorge Luis Dueñas Ttito
+          </h1>
+          <p class="text-base sm:text-lg text-ink-secondary max-w-2xl leading-relaxed">
+            Ingeniero Civil colegiado enfocado en control técnico de obras de infraestructura, geotecnia aplicada y
+            desarrollo de herramientas digitales para cálculo, verificación normativa y trabajo de gabinete.
+          </p>
 
-      <div class="flex flex-wrap items-center gap-3 pt-2">
-        <a
-          href="/civillab/"
-          class="inline-flex items-center px-5 py-2.5 text-sm font-medium bg-accent text-white rounded-sm hover:bg-accent-hover transition-colors"
-        >
-          CivilLab Web
-        </a>
-        <a
-          href="/laboratorio-unsaac/"
-          class="inline-flex items-center px-4 py-2.5 text-sm font-medium border border-rule-strong bg-surface text-ink rounded-sm hover:bg-surface-subtle transition-colors"
-        >
-          Laboratorio Virtual 3D
-        </a>
-        <a
-          href="https://www.linkedin.com/in/contech-peru"
-          target="_blank"
-          rel="noopener"
-          class="inline-flex items-center px-4 py-2.5 text-sm font-medium border border-rule bg-transparent text-ink-secondary rounded-sm hover:border-rule-strong hover:text-ink transition-colors"
-        >
-          LinkedIn
-        </a>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href="/civillab/"
+              class="inline-flex items-center px-5 py-2.5 text-sm font-medium bg-accent text-white rounded-sm hover:bg-accent-hover transition-colors"
+            >
+              Abrir CivilLab Web
+            </a>
+            <a
+              href="/laboratorio-unsaac/"
+              class="inline-flex items-center px-4 py-2.5 text-sm font-medium border border-rule-strong bg-surface text-ink rounded-sm hover:bg-surface-subtle transition-colors"
+            >
+              Laboratorio Virtual 3D
+            </a>
+            <a
+              href="https://www.linkedin.com/in/contech-peru"
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center px-4 py-2.5 text-sm font-medium border border-rule bg-transparent text-ink-secondary rounded-sm hover:border-rule-strong hover:text-ink transition-colors"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="https://github.com/ContechPeru"
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center px-4 py-2.5 text-sm font-medium border border-rule bg-transparent text-ink-secondary rounded-sm hover:border-rule-strong hover:text-ink transition-colors"
+            >
+              GitHub
+            </a>
+          </div>
+        </div>
+
+        <!-- Ficha técnica de perfil profesional -->
+        <aside class="lg:col-span-4 border border-rule bg-surface p-5 rounded-sm shadow-(--shadow-sheet)">
+          <div class="flex items-center justify-between border-b border-rule pb-3 mb-3">
+            <span class="font-mono text-xs uppercase tracking-wider text-ink-muted">Ficha Profesional</span>
+            <span class="font-mono text-xs font-medium px-2 py-0.5 bg-ok-soft text-ok rounded-xs">Activo</span>
+          </div>
+          <dl class="grid grid-cols-2 gap-4 text-sm">
+            <div>
+              <dt class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Registro</dt>
+              <dd class="font-mono text-lg font-semibold text-ink tabular-nums mt-0.5">CIP 390758</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Especialidad</dt>
+              <dd class="font-mono text-lg font-semibold text-ink mt-0.5">Ing. Civil</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Apps Web</dt>
+              <dd class="font-mono text-lg font-semibold text-ink tabular-nums mt-0.5">02</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Ubicación</dt>
+              <dd class="font-mono text-lg font-semibold text-ink mt-0.5">Cusco, PE</dd>
+            </div>
+          </dl>
+          <a
+            href="#contacto"
+            class="mt-4 block w-full text-center font-mono text-xs uppercase tracking-wider py-2 border border-rule-strong bg-surface-subtle text-ink hover:bg-accent hover:text-white hover:border-accent transition-colors rounded-xs"
+          >
+            Contactar
+          </a>
+        </aside>
       </div>
-
-      <p class="font-mono text-[11px] text-ink-muted pt-4">
-        Portafolio detallado en actualización temporal. Las aplicaciones web continúan operativas.
-      </p>
     </div>
   </section>
 
-  <!-- Aplicaciones operativas -->
-  <section class="border-b border-rule">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <div class="mb-8">
-        <span class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">Herramientas Operativas</span>
-        <h2 class="font-editorial text-3xl text-ink mt-1">Aplicaciones Web</h2>
+  <!-- 01. Áreas de Trabajo -->
+  <section id="areas" class="border-b border-rule">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">01 / Especialización</span>
+          <h2 class="font-editorial text-3xl text-ink mt-1">Áreas de Trabajo</h2>
+        </div>
+        <p class="text-sm text-ink-secondary max-w-md">
+          Integración de criterios constructivos de obra, análisis técnico de materiales y automatización digital.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 border-t border-l border-rule bg-surface">
+        <article class="p-6 border-r border-b border-rule flex flex-col justify-between gap-5">
+          <div class="space-y-2.5">
+            <span class="inline-block font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 bg-course-m02-bg text-course-m02 border border-course-m02-border rounded-xs">
+              Obra &amp; Control
+            </span>
+            <h3 class="text-lg font-semibold text-ink">Control Técnico y Presupuestos</h3>
+            <p class="text-sm text-ink-secondary leading-relaxed">
+              Revisión de expedientes, consistencia de metrados, valorizaciones, análisis de costos unitarios y
+              seguimiento de calidad en ejecución de obras civiles.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-rule">
+            <span class="font-mono text-xs text-ink-muted">Metrados · Costos · Calidad</span>
+          </div>
+        </article>
+
+        <article class="p-6 border-r border-b border-rule flex flex-col justify-between gap-5">
+          <div class="space-y-2.5">
+            <span class="inline-block font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 bg-surface-subtle text-ink-secondary border border-rule rounded-xs">
+              Geotecnia &amp; Materiales
+            </span>
+            <h3 class="text-lg font-semibold text-ink">Suelos, Concreto y Estabilidad</h3>
+            <p class="text-sm text-ink-secondary leading-relaxed">
+              Caracterización física y mecánica de agregados, diseño de mezclas de concreto, evaluación de unidades de
+              albañilería y análisis geotécnico de taludes y cimentaciones.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-rule">
+            <span class="font-mono text-xs text-ink-muted">NTP · ASTM · ACI · RNE</span>
+          </div>
+        </article>
+
+        <article class="p-6 border-r border-b border-rule flex flex-col justify-between gap-5">
+          <div class="space-y-2.5">
+            <span class="inline-block font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 bg-course-m01-bg text-course-m01 border border-course-m01-border rounded-xs">
+              Tecnología Aplicada
+            </span>
+            <h3 class="text-lg font-semibold text-ink">Ingeniería Computacional</h3>
+            <p class="text-sm text-ink-secondary leading-relaxed">
+              Desarrollo de aplicaciones web, scripts en Python y hojas de cálculo auditables para estandarizar
+              procesos repetitivos en gabinete y reducir errores de transcripción.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-rule">
+            <span class="font-mono text-xs text-ink-muted">Python · Web · Automatización</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Herramientas y Aplicaciones -->
+  <section id="herramientas" class="border-b border-rule">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">02 / Software &amp; Utilidades</span>
+          <h2 class="font-editorial text-3xl text-ink mt-1">Herramientas y Aplicaciones Web</h2>
+        </div>
+        <p class="text-sm text-ink-secondary max-w-md">
+          Aplicaciones ligeras que corren directamente en el navegador sin instalación adicional.
+        </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <article class="border border-rule bg-surface p-6 rounded-sm flex flex-col justify-between gap-5 shadow-(--shadow-sheet)">
           <div class="space-y-2.5">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-accent">Python · Navegador</span>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-accent">Aplicación Web · Pyodide</span>
+              <span class="font-mono text-xs text-ok">Operativo</span>
+            </div>
             <h3 class="text-xl font-semibold text-ink">CivilLab Web</h3>
             <p class="text-sm text-ink-secondary leading-relaxed">
-              Entorno interactivo en el navegador para cálculo y análisis numérico de ensayos de ingeniería civil.
+              Entorno interactivo en navegador basado en JupyterLite y Python para procesar datos de granulometría,
+              humedad, absorción, peso unitario, diseño de mezclas ACI 211 y resistencia a compresión f'c con gráficos
+              listos para verificación.
             </p>
           </div>
-          <div class="pt-3 border-t border-rule">
-            <a
-              href="/civillab/"
-              class="inline-flex items-center font-mono text-xs font-medium px-3.5 py-1.5 bg-accent text-white rounded-xs hover:bg-accent-hover transition-colors"
-            >
+          <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-rule">
+            <a href="/civillab/" class="font-mono text-xs font-medium px-3.5 py-1.5 bg-accent text-white rounded-xs hover:bg-accent-hover transition-colors">
               Abrir CivilLab
             </a>
+            <span class="font-mono text-xs text-ink-muted">Ejecución local en navegador</span>
           </div>
         </article>
 
         <article class="border border-rule bg-surface p-6 rounded-sm flex flex-col justify-between gap-5 shadow-(--shadow-sheet)">
           <div class="space-y-2.5">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Simulación Interactiva</span>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-course-m01">Visualizador 3D · Web</span>
+              <span class="font-mono text-xs text-ok">Operativo</span>
+            </div>
             <h3 class="text-xl font-semibold text-ink">Laboratorio Virtual 3D</h3>
             <p class="text-sm text-ink-secondary leading-relaxed">
-              Visualización tridimensional interactiva de equipos y procedimientos técnicos.
+              Escena tridimensional interactiva para recorrer equipos, geometría de moldes, instrumentos de medición
+              y secuencias operativas de ensayo desde computadora o teléfono móvil.
             </p>
           </div>
-          <div class="pt-3 border-t border-rule">
-            <a
-              href="/laboratorio-unsaac/"
-              class="inline-flex items-center font-mono text-xs font-medium px-3.5 py-1.5 border border-rule-strong bg-surface-subtle text-ink rounded-xs hover:border-accent transition-colors"
-            >
+          <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-rule">
+            <a href="/laboratorio-unsaac/" class="font-mono text-xs font-medium px-3.5 py-1.5 border border-rule-strong bg-surface-subtle text-ink rounded-xs hover:border-accent transition-colors">
               Abrir Lab 3D
             </a>
+            <span class="font-mono text-xs text-ink-muted">Interacción táctil y escritorio</span>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Contacto -->
+  <!-- 03. Normativa Técnica de Referencia -->
+  <section id="normativa" class="border-b border-rule">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">03 / Marco Técnico</span>
+          <h2 class="font-editorial text-3xl text-ink mt-1">Normativa de Referencia Frecuente</h2>
+        </div>
+        <p class="text-sm text-ink-secondary max-w-md">
+          Estándares peruanos e internacionales empleados habitualmente en revisión de materiales, concreto y obra civil.
+        </p>
+      </div>
+
+      <div class="border border-rule bg-surface rounded-sm overflow-x-auto shadow-(--shadow-sheet)">
+        <table class="swiss-table text-sm">
+          <thead>
+            <tr>
+              <th class="px-4 py-2.5">Área</th>
+              <th class="px-4 py-2.5">Alcance / Ensayo</th>
+              <th class="px-4 py-2.5 text-right whitespace-nowrap">Norma de Referencia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span class="inline-block font-mono text-[11px] font-medium px-2 py-0.5 bg-course-ci-bg text-course-ci border border-course-ci-border rounded-xs">
+                  RNE
+                </span>
+              </td>
+              <td class="px-4 py-3 text-ink">Diseño sismorresistente, parámetros de sitio y evaluación de estructuras</td>
+              <td class="px-4 py-3 text-right font-mono text-xs text-ink-muted whitespace-nowrap">RNE E.030</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span class="inline-block font-mono text-[11px] font-medium px-2 py-0.5 bg-course-ci-bg text-course-ci border border-course-ci-border rounded-xs">
+                  RNE
+                </span>
+              </td>
+              <td class="px-4 py-3 text-ink">Suelos y cimentaciones, exploración geotécnica y capacidad portante</td>
+              <td class="px-4 py-3 text-right font-mono text-xs text-ink-muted whitespace-nowrap">RNE E.050</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span class="inline-block font-mono text-[11px] font-medium px-2 py-0.5 bg-course-m02-bg text-course-m02 border border-course-m02-border rounded-xs">
+                  Concreto
+                </span>
+              </td>
+              <td class="px-4 py-3 text-ink">Diseño y control de resistencia en elementos de concreto armado</td>
+              <td class="px-4 py-3 text-right font-mono text-xs text-ink-muted whitespace-nowrap">RNE E.060 · ACI 318</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span class="inline-block font-mono text-[11px] font-medium px-2 py-0.5 bg-course-m01-bg text-course-m01 border border-course-m01-border rounded-xs">
+                  Albañilería
+                </span>
+              </td>
+              <td class="px-4 py-3 text-ink">Requisitos de unidades de arcilla, absorción y resistencia en pilas</td>
+              <td class="px-4 py-3 text-right font-mono text-xs text-ink-muted whitespace-nowrap">RNE E.070 · NTP 399.613</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span class="inline-block font-mono text-[11px] font-medium px-2 py-0.5 bg-surface-subtle text-ink-secondary border border-rule rounded-xs">
+                  Agregados
+                </span>
+              </td>
+              <td class="px-4 py-3 text-ink">Análisis granulométrico por tamizado y husos de gradación</td>
+              <td class="px-4 py-3 text-right font-mono text-xs text-ink-muted whitespace-nowrap">NTP 400.012 · ASTM C136</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span class="inline-block font-mono text-[11px] font-medium px-2 py-0.5 bg-surface-subtle text-ink-secondary border border-rule rounded-xs">
+                  Ensayos
+                </span>
+              </td>
+              <td class="px-4 py-3 text-ink">Resistencia a la compresión axial de especímenes cilíndricos de concreto</td>
+              <td class="px-4 py-3 text-right font-mono text-xs text-ink-muted whitespace-nowrap">NTP 339.034 · ASTM C39</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span class="inline-block font-mono text-[11px] font-medium px-2 py-0.5 bg-surface-subtle text-ink-secondary border border-rule rounded-xs">
+                  Vial
+                </span>
+              </td>
+              <td class="px-4 py-3 text-ink">Especificaciones técnicas generales para construcción y control vial</td>
+              <td class="px-4 py-3 text-right font-mono text-xs text-ink-muted whitespace-nowrap">MTC EG-2013</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Stack Técnico -->
+  <section class="border-b border-rule">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-rule bg-surface">
+        <div class="p-6 border-r border-b border-rule space-y-3">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-accent">
+            Ingeniería y Gabinete
+          </span>
+          <h3 class="text-lg font-semibold text-ink">Herramientas de Diseño y Control</h3>
+          <p class="text-sm text-ink-secondary leading-relaxed">
+            AutoCAD, Civil 3D, ETABS, SAP2000, MS Project y hojas de cálculo estructuradas para análisis técnico,
+            control de avance y verificación de partidas en obra.
+          </p>
+        </div>
+
+        <div class="p-6 border-r border-b border-rule space-y-3">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-ok">
+            Desarrollo y Datos
+          </span>
+          <h3 class="text-lg font-semibold text-ink">Automatización y Web</h3>
+          <p class="text-sm text-ink-secondary leading-relaxed">
+            Python, NumPy, Pandas, TypeScript, Astro, SQL y Git para construir utilitarios reproducibles, paneles de
+            control y simuladores ligeros en la web.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Contacto -->
   <section id="contacto">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <div class="border border-rule bg-surface p-6 sm:p-8 rounded-sm flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="border border-rule bg-surface p-6 sm:p-8 rounded-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div class="space-y-1.5">
-          <span class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">Contacto</span>
-          <h2 class="font-editorial text-2xl text-ink">Coordinación y Consultas</h2>
+          <span class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">04 / Contacto Directo</span>
+          <h2 class="font-editorial text-2xl sm:text-3xl text-ink">Consultas y Coordinación Técnica</h2>
           <p class="font-mono text-xs sm:text-sm text-ink-secondary tabular-nums">
             Cusco, Perú · jorgeluisduenast@gmail.com
           </p>
@@ -119,12 +355,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             Escribir Correo
           </a>
           <a
+            href="https://www.linkedin.com/in/contech-peru"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center px-4 py-2 text-sm font-medium border border-rule-strong bg-surface-subtle text-ink rounded-sm hover:border-accent transition-colors"
+          >
+            LinkedIn
+          </a>
+          <a
             href="https://github.com/ContechPeru"
             target="_blank"
             rel="noopener"
             class="inline-flex items-center px-4 py-2 text-sm font-medium border border-rule-strong bg-surface-subtle text-ink rounded-sm hover:border-accent transition-colors"
           >
-            GitHub
+            GitHub (@ContechPeru)
           </a>
         </div>
       </div>
