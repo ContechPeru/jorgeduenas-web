@@ -276,7 +276,9 @@ export default function GuiasPortal({ guias, tareas, semestre, actualizado }: Pr
           <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrar por tipo de documento">
             {[
               { id: 'todos', label: 'Todos los documentos' },
-              { id: 'tomos', label: 'Tomos completos' },
+              ...(guias.some((g) => g.codigo.startsWith('TOMO-'))
+                ? [{ id: 'tomos', label: 'Tomos completos' }]
+                : []),
               { id: 'guias', label: 'Guías de práctica' },
             ].map((item) => {
               const active = tipoFiltro === item.id;

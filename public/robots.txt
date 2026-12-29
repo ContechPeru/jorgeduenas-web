@@ -1,5 +1,2 @@
 User-agent: *
-Allow: /
-Disallow: /drive/
-
-Sitemap: https://jorgeduenas.me/sitemap.xml
+Disallow: /

@@ -11,123 +11,13 @@ interface Props {
 
 const {
   title,
-  description = 'Ingeniero Civil UNSAAC (CIP 390758), Jefe de Prácticas en Materiales y Concreto, Revisor Scopus Q3, Fundador de INKAIA S.A.C. y guías de laboratorio.',
+  description = 'Herramientas académicas y aplicaciones de laboratorio de ingeniería civil.',
   activeNav = 'inicio',
   canonicalPath = '/',
-  noIndex = false,
+  noIndex = true,
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, 'https://jorgeduenas.me').href;
-const ogImageUrl = 'https://jorgeduenas.me/og-image.png';
-
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'WebSite',
-      '@id': 'https://jorgeduenas.me/#website',
-      url: 'https://jorgeduenas.me/',
-      name: 'Jorge Dueñas Ttito',
-      alternateName: 'Ing. Jorge Luis Dueñas Ttito · UNSAAC',
-      inLanguage: 'es-PE',
-      publisher: { '@id': 'https://jorgeduenas.me/#person' },
-    },
-    {
-      '@type': 'Person',
-      '@id': 'https://jorgeduenas.me/#person',
-      name: 'Jorge Luis Dueñas Ttito',
-      alternateName: 'Ing. Jorge Luis Dueñas Ttito',
-      honorificPrefix: 'Ing.',
-      jobTitle: 'Ingeniero Civil · Jefe de Prácticas UNSAAC',
-      description:
-        'Ingeniero Civil titulado con Mención de Excelencia (UNSAAC, CIP 390758), Jefe de Prácticas en Tecnología de Materiales (IC151), Tecnología del Concreto (IC152) y Construcciones I (IC161CCI), Revisor por Pares en Soils and Rocks (Scopus Q3) y Fundador de INKAIA S.A.C.',
-      url: 'https://jorgeduenas.me/',
-      image: ogImageUrl,
-      email: 'mailto:jorgeluisduenast@gmail.com',
-      affiliation: {
-        '@type': 'CollegeOrUniversity',
-        name: 'Universidad Nacional de San Antonio Abad del Cusco (UNSAAC)',
-      },
-      worksFor: [
-        {
-          '@type': 'CollegeOrUniversity',
-          name: 'Universidad Nacional de San Antonio Abad del Cusco',
-        },
-        {
-          '@type': 'Organization',
-          name: 'INKAIA S.A.C.',
-          url: 'https://inkaia.tech',
-        },
-      ],
-      sameAs: [
-        'https://orcid.org/0009-0004-1420-1054',
-        'https://www.linkedin.com/in/contech-peru',
-        'https://github.com/ContechPeru',
-        'https://inkaia.tech',
-      ],
-      hasCredential: [
-        {
-          '@type': 'EducationalOccupationalCredential',
-          name: 'Google Certified Educator — Level 1 (ID 200700208)',
-          credentialCategory: 'certification',
-          recognizedBy: { '@type': 'Organization', name: 'Google for Education' },
-        },
-        {
-          '@type': 'EducationalOccupationalCredential',
-          name: 'Gemini Certified Faculty',
-          credentialCategory: 'certification',
-          recognizedBy: { '@type': 'Organization', name: 'Google for Education' },
-        },
-        {
-          '@type': 'EducationalOccupationalCredential',
-          name: 'Fundamentos de Inteligencia Artificial (257 h)',
-          credentialCategory: 'certificate',
-          recognizedBy: { '@type': 'Organization', name: 'Guayerd · IBM' },
-        },
-        {
-          '@type': 'EducationalOccupationalCredential',
-          name: 'Expositor Certificado CIP-IEPI (130 h — Diseño Estructural E.030, BIM, Python e IA)',
-          credentialCategory: 'certificate',
-          recognizedBy: { '@type': 'Organization', name: 'Colegio de Ingenieros del Perú - CD Cusco' },
-        },
-        {
-          '@type': 'EducationalOccupationalCredential',
-          name: 'Elaboración de Expedientes Técnicos con Metodología BIM (15 h, ED03-2026, Cód. a12rtEKyQD)',
-          credentialCategory: 'certificate',
-          recognizedBy: { '@type': 'Organization', name: 'OECE' },
-        },
-        {
-          '@type': 'EducationalOccupationalCredential',
-          name: 'Contrataciones Públicas Ley N.° 32069 (10 h)',
-          credentialCategory: 'certificate',
-          recognizedBy: { '@type': 'Organization', name: 'OECE' },
-        },
-        {
-          '@type': 'EducationalOccupationalCredential',
-          name: 'Voluntariado Técnico — DevFest Cusco 2026 (10 h — Agentes de IA, Model Armor, BigQuery)',
-          credentialCategory: 'certificate',
-          recognizedBy: { '@type': 'Organization', name: 'GDG Cusco · CITEtextil Camélidos Cusco' },
-        },
-        {
-          '@type': 'EducationalOccupationalCredential',
-          name: 'Inglés Intermedio MCER B1 (570 h · 20 ciclos · Cert. 0044745 · Oficio 1847-2026-IID)',
-          credentialCategory: 'certificate',
-          recognizedBy: { '@type': 'Organization', name: 'Instituto de Idiomas UNSAAC' },
-        },
-      ],
-      knowsLanguage: [
-        { '@type': 'Language', name: 'Spanish', alternateName: 'es' },
-        { '@type': 'Language', name: 'English', alternateName: 'en' },
-      ],
-      award: [
-        'Título Profesional con Mención de Excelencia — UNSAAC (2025)',
-        '1.er Puesto Nacional — CONEIC Puno (2019)',
-        '2.º Puesto — COREIC Huánuco (2018)',
-        '3.er Puesto — COREIC Piura (2019)',
-      ],
-    },
-  ],
-};
 ---
 
 <!doctype html>
@@ -137,10 +27,8 @@ const structuredData = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="author" content="Ing. Jorge Luis Dueñas Ttito" />
-    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    {noIndex && <meta name="robots" content="noindex, nofollow, noarchive" />}
     <meta name="theme-color" content="#1B365D" />
-    <meta name="google-site-verification" content="DGZT9PcA9UdtNbMED-tZlOMlT2eqGBTdSAGARomKLuI" />
     <link rel="canonical" href={canonicalUrl} />
 
     <!-- Favicons -->
@@ -150,22 +38,13 @@ const structuredData = {
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
-    <!-- Open Graph / Twitter -->
+    <!-- Open Graph / Twitter (neutralizado temporalmente) -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_PE" />
-    <meta property="og:site_name" content="Jorge Dueñas Ttito" />
+    <meta property="og:site_name" content="Portal Académico" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImageUrl} />
-
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -179,10 +58,10 @@ const structuredData = {
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <a href="/" class="flex items-center gap-3 min-w-0 group">
           <span class="font-mono text-xs font-semibold uppercase tracking-wider px-2 py-1 border border-rule-strong bg-surface text-accent rounded-xs shrink-0">
-            CIP 390758
+            LAB
           </span>
           <span class="font-editorial text-lg font-medium tracking-tight text-ink truncate group-hover:text-accent transition-colors">
-            Jorge Dueñas Ttito
+            Portal de Herramientas
           </span>
         </a>
 
@@ -196,7 +75,25 @@ const structuredData = {
                 : 'border-transparent text-ink-secondary hover:text-ink',
             ]}
           >
-            Portafolio
+            Inicio
+          </a>
+          <a
+            href="/civillab/"
+            class="py-1 border-b-2 border-transparent text-ink-secondary hover:text-ink transition-colors whitespace-nowrap"
+          >
+            CivilLab
+          </a>
+          <a
+            href="/laboratorio-unsaac/"
+            class="py-1 border-b-2 border-transparent text-ink-secondary hover:text-ink transition-colors whitespace-nowrap"
+          >
+            Lab 3D
+          </a>
+          <a
+            href="/clases/"
+            class="py-1 border-b-2 border-transparent text-ink-secondary hover:text-ink transition-colors whitespace-nowrap"
+          >
+            Clases
           </a>
           <a
             href="/guias/"
@@ -207,43 +104,16 @@ const structuredData = {
                 : 'border-transparent text-ink-secondary hover:text-ink',
             ]}
           >
-            Guías y Manuales
-          </a>
-          <a
-            href="/guias/#tareas"
-            class:list={[
-              'py-1 border-b-2 transition-colors whitespace-nowrap',
-              activeNav === 'tareas'
-                ? 'border-accent text-ink'
-                : 'border-transparent text-ink-secondary hover:text-ink',
-            ]}
-          >
-            Tareas y Entregas
-          </a>
-          <a
-            href="https://inkaia.tech/civillab/"
-            target="_blank"
-            rel="noopener"
-            class="py-1 border-b-2 border-transparent text-ink-secondary hover:text-ink transition-colors whitespace-nowrap"
-          >
-            CivilLab
-          </a>
-          <a
-            href="https://inkaia.tech/laboratorio-unsaac/"
-            target="_blank"
-            rel="noopener"
-            class="py-1 border-b-2 border-transparent text-ink-secondary hover:text-ink transition-colors whitespace-nowrap"
-          >
-            Lab 3D
+            Guías
           </a>
         </nav>
 
         <div class="flex items-center gap-2 shrink-0">
           <a
-            href="/guias/"
+            href="/civillab/"
             class="hidden sm:inline-flex items-center px-3.5 py-1.5 text-xs font-mono font-medium uppercase tracking-wider bg-accent text-white rounded-sm hover:bg-accent-hover transition-colors"
           >
-            Repositorio PDF
+            Abrir CivilLab
           </a>
           <button
             id="mobile-nav-toggle"
@@ -259,11 +129,11 @@ const structuredData = {
 
       <div id="mobile-nav-panel" class="hidden md:hidden border-t border-rule bg-surface px-4 py-3">
         <nav class="flex flex-col gap-2 text-sm font-medium" aria-label="Navegación móvil">
-          <a href="/" class="py-1.5 text-ink-secondary hover:text-ink border-b border-rule/60">Portafolio</a>
-          <a href="/guias/" class="py-1.5 text-ink font-semibold border-b border-rule/60">Guías y Manuales</a>
-          <a href="/guias/#tareas" class="py-1.5 text-ink-secondary hover:text-ink border-b border-rule/60">Tareas y Entregas</a>
-          <a href="https://inkaia.tech/civillab/" target="_blank" rel="noopener" class="py-1.5 text-ink-secondary hover:text-ink border-b border-rule/60">CivilLab UNSAAC</a>
-          <a href="https://inkaia.tech/laboratorio-unsaac/" target="_blank" rel="noopener" class="py-1.5 text-ink-secondary hover:text-ink">Laboratorio Virtual 3D</a>
+          <a href="/" class="py-1.5 text-ink-secondary hover:text-ink border-b border-rule/60">Inicio</a>
+          <a href="/civillab/" class="py-1.5 text-ink font-semibold border-b border-rule/60">CivilLab</a>
+          <a href="/laboratorio-unsaac/" class="py-1.5 text-ink-secondary hover:text-ink border-b border-rule/60">Laboratorio Virtual 3D</a>
+          <a href="/clases/" class="py-1.5 text-ink-secondary hover:text-ink border-b border-rule/60">Clases Virtuales</a>
+          <a href="/guias/" class="py-1.5 text-ink-secondary hover:text-ink">Guías de Laboratorio</a>
         </nav>
       </div>
     </header>
@@ -276,17 +146,17 @@ const structuredData = {
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink-muted">
         <div class="space-y-1">
           <p class="font-medium text-ink-secondary">
-            Ing. Jorge Luis Dueñas Ttito · Facultad de Ingeniería Civil, UNSAAC
+            Portal de Herramientas Académicas
           </p>
-          <p class="font-mono tabular-nums">
-            jorgeduenas.me · CIP N.° 390758 · ORCID 0009-0004-1420-1054 · Cusco, Perú
+          <p class="font-mono">
+            Página principal en actualización temporal · Aplicaciones operativas
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-4 font-mono">
-          <a href="/guias/" class="hover:text-accent transition-colors">Guías PDF</a>
-          <a href="https://inkaia.tech" target="_blank" rel="noopener" class="hover:text-accent transition-colors">INKAIA S.A.C.</a>
-          <a href="https://github.com/ContechPeru" target="_blank" rel="noopener" class="hover:text-accent transition-colors">GitHub</a>
-          <a href="mailto:jorgeluisduenast@gmail.com" class="hover:text-accent transition-colors">Contacto</a>
+          <a href="/civillab/" class="hover:text-accent transition-colors">CivilLab</a>
+          <a href="/laboratorio-unsaac/" class="hover:text-accent transition-colors">Lab 3D</a>
+          <a href="/clases/" class="hover:text-accent transition-colors">Clases</a>
+          <a href="/guias/" class="hover:text-accent transition-colors">Guías</a>
         </div>
       </div>
     </footer>
